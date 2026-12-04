@@ -5,7 +5,7 @@
 import { PROJECTS } from '../config/portfolio-data.js';
 import { fetchProjectsFromApi } from '../services/api-service.js';
 import { fetchProjectsFromFirestore } from '../services/firestore-service.js';
-import { escapeHtml, openDetailModal } from './modal.js';
+import { escapeHtml, openDetailModal } from './modal.js?v=20261205h';
 import { refreshTiltTargets } from './tilt-3d.js';
 
 let activeFilter = 'all';

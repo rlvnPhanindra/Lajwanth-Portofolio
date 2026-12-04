@@ -2,16 +2,18 @@
    Main Portfolio Entry Point (ES6 Module)
    ========================================================================== */
 
-import { SKILLS, EXPERIENCE, EDUCATION } from './config/portfolio-data.js';
-import { initThemeToggle } from './ui/theme.js';
-import { initNavbar } from './ui/navbar.js';
-import { initHeroEffects } from './ui/hero-effects.js';
-import { initProjectsUI } from './ui/projects-ui.js';
-import { initCredentialsUI } from './ui/credentials-ui.js';
-import { initContactForm } from './ui/contact-form.js';
-import { initScrollReveal, initBackToTop, observeReveals } from './ui/scroll-reveal.js';
-import { escapeHtml, initModalListeners } from './ui/modal.js';
-import { initCursorGlow, refreshTiltTargets } from './ui/tilt-3d.js';
+import { SKILLS, EXPERIENCE, EDUCATION } from './config/portfolio-data.js?v=20261205h';
+import { initThemeToggle } from './ui/theme.js?v=20261205h';
+import { initNavbar } from './ui/navbar.js?v=20261205h';
+import { initHeroEffects } from './ui/hero-effects.js?v=20261205h';
+import { initProjectsUI } from './ui/projects-ui.js?v=20261205h';
+import { initCredentialsUI } from './ui/credentials-ui.js?v=20261205h';
+import { initContactForm } from './ui/contact-form.js?v=20261205h';
+import { initScrollReveal, initBackToTop, observeReveals } from './ui/scroll-reveal.js?v=20261205h';
+import { escapeHtml, initModalListeners } from './ui/modal.js?v=20261205h';
+import { initCursorGlow, refreshTiltTargets } from './ui/tilt-3d.js?v=20261205h';
+import { initSoundEngine } from './ui/sound-engine.js?v=20261205h';
+import { initGlobal3DBackground } from './ui/background-3d.js?v=20261205h';
 
 const SKILL_ICONS = {
   Languages: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
@@ -95,7 +97,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   initThemeToggle();
+  initSoundEngine();
   initNavbar();
+  initGlobal3DBackground();
   initHeroEffects();
   initCursorGlow();
   initModalListeners();

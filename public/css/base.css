@@ -222,6 +222,27 @@ footer[id] {
   transition: width 80ms linear;
 }
 
+/* Global Interactive 3D Canvas Backdrop */
+.global-3d-canvas {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.1s var(--ease-out);
+}
+
+.global-3d-canvas.is-lit {
+  opacity: 0.88;
+}
+
+html[data-theme="light"] .global-3d-canvas.is-lit {
+  opacity: 0.62;
+}
+
 /* Global Cursor-Following Ambient Spotlight (Desktop pointer) */
 .cursor-glow {
   position: fixed;
@@ -272,19 +293,7 @@ footer[id] {
   html {
     scroll-behavior: auto;
   }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
   .cursor-glow {
     display: none;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
   }
 }

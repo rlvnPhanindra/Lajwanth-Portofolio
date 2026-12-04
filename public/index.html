@@ -34,12 +34,13 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="./css/tokens.css?v=20261204c" />
-  <link rel="stylesheet" href="./css/base.css?v=20261204c" />
-  <link rel="stylesheet" href="./css/layout.css?v=20261204c" />
-  <link rel="stylesheet" href="./css/components.css?v=20261204c" />
+  <link rel="stylesheet" href="./css/tokens.css?v=20261205h" />
+  <link rel="stylesheet" href="./css/base.css?v=20261205h" />
+  <link rel="stylesheet" href="./css/layout.css?v=20261205h" />
+  <link rel="stylesheet" href="./css/components.css?v=20261205h" />
 </head>
 <body>
+  <canvas class="global-3d-canvas" id="global-3d-canvas" aria-hidden="true"></canvas>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -71,6 +72,19 @@
           </svg>
           <span>Resume</span>
         </a>
+
+        <button class="icon-btn is-playing" id="audio-toggle" type="button" aria-label="Mute click sound effects" aria-pressed="true" title="Click Sounds: On (Click to mute)">
+          <svg id="audio-icon-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg id="audio-icon-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
 
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch color theme" aria-pressed="false" title="Toggle Dark/Light Theme">
           <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -115,19 +129,28 @@
   <main id="main-content">
     <!-- 1. HERO SECTION -->
     <section class="hero" id="hero">
-      <canvas class="hero__bg-canvas" id="hero-bg-canvas" aria-hidden="true"></canvas>
+      <div class="hero-ambient-lights" id="hero-ambient-lights" aria-hidden="true"></div>
       <div class="container hero__grid">
-        <div class="hero__content hero-stagger">
+        <div class="hero__content">
           <div class="hero__status">
             <span class="hero__status-dot" aria-hidden="true"></span>
             <span>B.Tech IT ’27 • NIT Calicut Research Intern ’26 • Open to SWE Roles</span>
           </div>
 
-          <h1 class="hero__title">Lajwanth V N P Ravuri</h1>
+          <h1 class="hero__title" aria-label="Lajwanth V N P Ravuri">
+            <span class="hero__title-text" id="typewriter-name">Lajwanth V N P Ravuri</span><span class="typing-cursor" id="name-cursor" aria-hidden="true"></span>
+          </h1>
+
+          <div class="hero__greeting" id="hero-greeting" aria-live="polite">
+            <span class="hero__greeting-dot" aria-hidden="true">✦</span>
+            <span id="hero-greeting-text">Welcome to my engineering workspace.</span>
+          </div>
 
           <p class="hero__role">
             <span id="typewriter-role">Aspiring Software Developer</span>
           </p>
+
+          <div class="hero-interests" id="hero-interests" aria-label="Technical interests"></div>
 
           <p class="hero__summary">
             I engineer resilient backend systems, full-stack applications, applied AI workflows, and cryptographic security protocols — from lightweight VANET signcryption at <strong>NIT Calicut</strong> to forensic edge pipelines (<strong>EDGE-VISION</strong>) and <strong>InterviewVault</strong>.
@@ -162,12 +185,24 @@
         <div class="hero__visual">
           <div class="hero-3d-orbit js-tilt" data-tilt-max="8">
             <canvas class="hero__canvas" id="hero-3d-canvas" width="440" height="440" aria-hidden="true"></canvas>
-            <div class="portrait-stage">
-              <div class="portrait-frame">
-                <img src="./assets/images/avatar.png" alt="Portrait of Lajwanth V N P Ravuri" width="260" height="260" />
-              </div>
-              <span class="floating-badge floating-badge--top">NIT Calicut ’26</span>
-              <span class="floating-badge floating-badge--bottom">CGPA 8.82 • IT ’27</span>
+            <div class="portrait-stage" id="hero-portrait-stage">
+              <button class="portrait-trigger" id="hero-portrait-btn" type="button" aria-label="Play Lajwanth's video introduction" title="Click to play intro video">
+                <div class="portrait-frame portrait-frame--glass">
+                  <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
+                  <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>
+                  <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
+                  <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
+                  <img src="./assets/images/avatar.png" alt="Portrait of Lajwanth V N P Ravuri" width="260" height="260" />
+                  <span class="portrait-play-overlay" aria-hidden="true">
+                    <span class="portrait-play-icon">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="6 4 20 12 6 20 6 4"/>
+                      </svg>
+                    </span>
+                    <span class="portrait-play-label">Play Intro</span>
+                  </span>
+                </div>
+              </button>
             </div>
           </div>
           <div class="social-strip" aria-label="Social links">
@@ -474,6 +509,6 @@
     </div>
   </div>
 
-  <script type="module" src="./js/main.js?v=20261204c"></script>
+  <script type="module" src="./js/main.js?v=20261205h"></script>
 </body>
 </html>

@@ -3,6 +3,27 @@
    Supports WebGL Three.js (CDN) + Built-in Zero-Dependency 3D Projection Engine
    ========================================================================== */
 
+import { openDetailModal } from './modal.js?v=20261205h';
+
+const FULL_NAME = 'Lajwanth V N P Ravuri';
+
+const GREETINGS = [
+  'Hello — welcome to my engineering space.',
+  'Glad you stopped by! Let’s build resilient systems.',
+  'Welcome! Exploring AI, security, and full-stack craft.',
+  'Hi there — thanks for reviewing my engineering work.',
+  'Welcome in! Designing software that holds up under constraints.'
+];
+
+const INTERESTS = [
+  'Software Engineering',
+  'Full Stack Development',
+  'Artificial Intelligence',
+  'Machine Learning',
+  'Backend Development',
+  'Problem Solving'
+];
+
 const ROLES = [
   'Aspiring Software Developer',
   'NIT Calicut Cryptography Research Intern',
@@ -10,14 +31,61 @@ const ROLES = [
   'B.Tech IT ’27 • CGPA 8.82'
 ];
 
+function renderInterests() {
+  const container = document.getElementById('hero-interests');
+  if (!container) return [];
+  container.innerHTML = '';
+  return INTERESTS.map((label, idx) => {
+    const chip = document.createElement('span');
+    chip.className = 'hero-interest-chip';
+    chip.style.setProperty('--float-delay', `${(idx * 0.45).toFixed(2)}s`);
+    chip.textContent = label;
+    container.appendChild(chip);
+    return chip;
+  });
+}
+
+function revealGreeting() {
+  const box = document.getElementById('hero-greeting');
+  const textEl = document.getElementById('hero-greeting-text');
+  if (!box || !textEl) return;
+  const pick = GREETINGS[Math.floor(Math.random() * GREETINGS.length)];
+  textEl.textContent = pick;
+  box.classList.add('is-visible');
+}
+
+function runNameTypewriter(onComplete) {
+  const nameEl = document.getElementById('typewriter-name');
+  const cursorEl = document.getElementById('name-cursor');
+  if (!nameEl) {
+    if (onComplete) onComplete();
+    return;
+  }
+
+  let idx = 0;
+  nameEl.textContent = '';
+
+  const typeNext = () => {
+    idx += 1;
+    nameEl.textContent = FULL_NAME.slice(0, idx);
+    if (idx < FULL_NAME.length) {
+      setTimeout(typeNext, 48);
+    } else {
+      if (onComplete) onComplete();
+      if (cursorEl) {
+        setTimeout(() => {
+          cursorEl.classList.add('is-done');
+        }, 1200);
+      }
+    }
+  };
+
+  typeNext();
+}
+
 function initTypewriter() {
   const target = document.getElementById('typewriter-role');
   if (!target) return;
-
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    target.textContent = ROLES[0];
-    return;
-  }
 
   let roleIndex = 0;
   let charIndex = ROLES[0].length;
@@ -53,111 +121,7 @@ function initTypewriter() {
   }, 2200);
 }
 
-/* 1. Ambient Constellation Background (#hero-bg-canvas) */
-function initBackgroundConstellation() {
-  const canvas = document.getElementById('hero-bg-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isMobile = window.innerWidth < 768;
-  const count = isMobile ? 28 : 60;
-
-  let width = 0;
-  let height = 0;
-  const resize = () => {
-    width = canvas.clientWidth || window.innerWidth;
-    height = canvas.clientHeight || 680;
-    canvas.width = width;
-    canvas.height = height;
-  };
-  resize();
-  window.addEventListener('resize', resize, { passive: true });
-
-  const nodes = Array.from({ length: count }, () => ({
-    x: Math.random() * width,
-    y: Math.random() * height,
-    vx: (Math.random() - 0.5) * 0.45,
-    vy: (Math.random() - 0.5) * 0.45,
-    r: Math.random() * 1.9 + 0.9
-  }));
-
-  let pointer = { x: -9999, y: -9999 };
-  if (!isMobile) {
-    window.addEventListener(
-      'pointermove',
-      (e) => {
-        const rect = canvas.getBoundingClientRect();
-        pointer = { x: e.clientX - rect.left, y: e.clientY - rect.top };
-      },
-      { passive: true }
-    );
-  }
-
-  let visible = true;
-  if ('IntersectionObserver' in window) {
-    const obs = new IntersectionObserver((entries) => {
-      visible = entries[0]?.isIntersecting ?? true;
-    });
-    obs.observe(canvas);
-  }
-
-  const draw = () => {
-    if (!reduced) requestAnimationFrame(draw);
-    if (!visible || document.hidden) return;
-
-    ctx.clearRect(0, 0, width, height);
-    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-    const dotColor = isLight ? 'rgba(15, 118, 110, 0.45)' : 'rgba(45, 212, 191, 0.55)';
-    const lineRgb = isLight ? '15, 118, 110' : '56, 189, 248';
-
-    for (let i = 0; i < nodes.length; i += 1) {
-      const n = nodes[i];
-      if (!reduced) {
-        n.x += n.vx;
-        n.y += n.vy;
-        if (n.x < 0 || n.x > width) n.vx *= -1;
-        if (n.y < 0 || n.y > height) n.vy *= -1;
-      }
-
-      ctx.fillStyle = dotColor;
-      ctx.beginPath();
-      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-      ctx.fill();
-
-      if (!isMobile) {
-        for (let j = i + 1; j < nodes.length; j += 1) {
-          const m = nodes[j];
-          const dx = n.x - m.x;
-          const dy = n.y - m.y;
-          const d = Math.hypot(dx, dy);
-          if (d < 120) {
-            ctx.strokeStyle = `rgba(${lineRgb}, ${((1 - d / 120) * 0.16).toFixed(3)})`;
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(n.x, n.y);
-            ctx.lineTo(m.x, m.y);
-            ctx.stroke();
-          }
-        }
-        const pd = Math.hypot(n.x - pointer.x, n.y - pointer.y);
-        if (pd < 150) {
-          ctx.strokeStyle = `rgba(45, 212, 191, ${((1 - pd / 150) * 0.35).toFixed(3)})`;
-          ctx.lineWidth = 1.1;
-          ctx.beginPath();
-          ctx.moveTo(n.x, n.y);
-          ctx.lineTo(pointer.x, pointer.y);
-          ctx.stroke();
-        }
-      }
-    }
-  };
-
-  draw();
-}
-
-/* 2. Built-in 3D Software Projection Engine (Orbital Rings + Icosahedron Cage) */
+/* 1. Built-in 3D Software Projection Engine (Orbital Rings + Icosahedron Cage) */
 function initSoftware3DOrbit(canvas) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
@@ -423,8 +387,73 @@ async function initHero3DModel() {
   }
 }
 
+function initIntroVideoTrigger() {
+  const triggerBtn = document.getElementById('hero-portrait-btn');
+  if (!triggerBtn) return;
+
+  triggerBtn.addEventListener('click', () => {
+    openDetailModal({
+      eyebrow: 'VIDEO INTRODUCTION // LAJWANTH V N P RAVURI',
+      title: 'Welcome — Personal Intro',
+      htmlContent: `
+        <div style="display:grid; gap:0.9rem;">
+          <video class="intro-video-player" id="hero-intro-video" controls autoplay playsinline preload="metadata" poster="./assets/images/avatar.png">
+            <source src="./assets/media/intro-video.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video playback.
+          </video>
+          <p style="color:var(--text-muted); font-size:0.9rem;">
+            Quick personal introduction from Lajwanth V N P Ravuri — B.Tech IT ’27 &amp; Aspiring Software Developer.
+          </p>
+        </div>
+      `
+    });
+
+    const vid = document.getElementById('hero-intro-video');
+    if (vid && typeof vid.play === 'function') {
+      vid.play().catch(() => {});
+    }
+  });
+}
+
 export function initHeroEffects() {
-  initTypewriter();
-  initBackgroundConstellation();
+  const ambient = document.getElementById('hero-ambient-lights');
+  const globalCanvas = document.getElementById('global-3d-canvas');
+  const orbitCanvas = document.getElementById('hero-3d-canvas');
+  const portraitStage = document.getElementById('hero-portrait-stage');
+  const nameEl = document.getElementById('typewriter-name');
+  const interestChips = renderInterests();
+
+  if (nameEl) nameEl.textContent = '';
+
   initHero3DModel();
+  initTypewriter();
+  initIntroVideoTrigger();
+
+  // Step 1: Background lighting gradually appears
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      ambient?.classList.add('is-lit');
+      globalCanvas?.classList.add('is-lit');
+      orbitCanvas?.classList.add('is-lit');
+    }, 50);
+  });
+
+  // Step 2: Profile image enters inside futuristic 3D glass frame
+  setTimeout(() => {
+    portraitStage?.classList.add('is-entered');
+  }, 260);
+
+  // Step 3: Name types out -> Step 4: Random greeting -> Step 5: Floating interests
+  setTimeout(() => {
+    runNameTypewriter(() => {
+      revealGreeting();
+      setTimeout(() => {
+        interestChips.forEach((chip, idx) => {
+          setTimeout(() => {
+            chip.classList.add('is-visible');
+          }, idx * 95);
+        });
+      }, 220);
+    });
+  }, 660);
 }

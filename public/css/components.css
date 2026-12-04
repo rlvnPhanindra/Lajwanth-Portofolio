@@ -156,6 +156,16 @@
   .btn.nav-resume-btn {
     display: none;
   }
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+.icon-btn.is-playing {
+  border-color: var(--accent-border);
+  color: var(--accent);
+  box-shadow: 0 0 14px var(--glow-primary);
 }
 
 @media (min-width: 900px) {
@@ -269,15 +279,18 @@
 .portrait-stage {
   position: relative;
   padding: 0.4rem;
-  animation: float-slow 6s ease-in-out infinite;
+}
+
+.portrait-stage.is-entered .portrait-frame--glass {
+  animation: border-spin 8s linear infinite, float-slow 6s ease-in-out infinite 0.9s;
 }
 
 .portrait-frame {
   position: relative;
-  width: clamp(210px, 52vw, 252px);
+  width: clamp(210px, 52vw, 258px);
   aspect-ratio: 1 / 1;
-  border-radius: 26px;
-  padding: 4px;
+  border-radius: 28px;
+  padding: 5px;
   background: conic-gradient(
     from var(--border-angle),
     var(--accent),
@@ -285,16 +298,198 @@
     var(--accent-tertiary),
     var(--accent)
   );
-  box-shadow: var(--shadow-lg), 0 0 48px var(--glow-primary);
-  animation: border-spin 8s linear infinite;
+  box-shadow: var(--shadow-lg), 0 0 54px var(--glow-primary);
+}
+
+.portrait-frame--glass {
+  padding: 11px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(15, 23, 42, 0.52)),
+    conic-gradient(
+      from var(--border-angle),
+      var(--accent),
+      var(--accent-secondary),
+      var(--accent-tertiary),
+      var(--accent)
+    );
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    var(--shadow-lg),
+    0 0 56px var(--glow-primary),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -10px 24px rgba(2, 6, 23, 0.45);
 }
 
 .portrait-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 22px;
+  border-radius: 19px;
   background: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.portrait-trigger {
+  display: block;
+  padding: 0;
+  border-radius: 28px;
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.portrait-trigger:hover {
+  transform: scale(1.02);
+}
+
+.portrait-play-overlay {
+  position: absolute;
+  inset: 11px;
+  border-radius: 19px;
+  background: rgba(6, 9, 19, 0.45);
+  backdrop-filter: blur(3px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-out);
+  pointer-events: none;
+}
+
+.portrait-trigger:hover .portrait-play-overlay,
+.portrait-trigger:focus-visible .portrait-play-overlay {
+  opacity: 1;
+}
+
+.portrait-play-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
+  color: var(--accent-contrast);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 24px var(--glow-primary);
+}
+
+.portrait-play-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f8fafc;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: rgba(9, 13, 22, 0.78);
+  border: 1px solid rgba(45, 212, 191, 0.45);
+}
+
+.intro-video-player {
+  width: 100%;
+  max-height: 62vh;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background: #050811;
+  border: 1px solid var(--accent-border);
+  box-shadow: var(--shadow-md);
+}
+
+/* Futuristic HUD Frame Corner Brackets */
+.hud-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: var(--accent);
+  border-style: solid;
+  pointer-events: none;
+  z-index: 3;
+}
+.hud-corner--tl { top: 4px; left: 4px; border-width: 2px 0 0 2px; border-top-left-radius: 8px; }
+.hud-corner--tr { top: 4px; right: 4px; border-width: 2px 2px 0 0; border-top-right-radius: 8px; }
+.hud-corner--bl { bottom: 4px; left: 4px; border-width: 0 0 2px 2px; border-bottom-left-radius: 8px; }
+.hud-corner--br { bottom: 4px; right: 4px; border-width: 0 2px 2px 0; border-bottom-right-radius: 8px; }
+
+/* Random Greeting Pill Reveal */
+.hero__greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-start;
+  padding: 0.42rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-sm), inset 0 1px 0 var(--glass-rim);
+  opacity: 0;
+  transform: translateY(10px) scale(0.96);
+  transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+}
+
+.hero__greeting.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.hero__greeting-dot {
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+/* Floating Animated Technical Interests */
+@keyframes float-interest {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.hero-interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-block: 0.15rem 0.25rem;
+}
+
+.hero-interest-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.36rem 0.78rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-tint);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--accent-border);
+  box-shadow: inset 0 1px 0 var(--glass-rim), 0 4px 14px rgba(2, 6, 23, 0.22);
+  opacity: 0;
+  transform: translateY(14px) scale(0.92);
+  transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out);
+}
+
+.hero-interest-chip.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  animation: float-interest 4.2s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+.hero-interest-chip:hover {
+  animation-play-state: paused;
+  border-color: var(--accent);
+  box-shadow: 0 0 16px var(--glow-primary);
 }
 
 .floating-badge {

@@ -6,6 +6,7 @@ import { submitContactToApi } from '../services/api-service.js';
 import { saveContactToFirestore } from '../services/firestore-service.js';
 import { isFirebaseConfigured } from '../config/firebase-config.js';
 import { PROFILE } from '../config/portfolio-data.js';
+import { playClickSound } from './sound-engine.js?v=20261205h';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -83,6 +84,7 @@ export function initContactForm() {
       const apiRes = await submitContactToApi(payload);
       if (apiRes.ok) {
         form.reset();
+        playClickSound();
         showFeedback(apiRes.data?.message || 'Message delivered and logged securely. I will respond shortly.');
         return;
       }
@@ -97,6 +99,7 @@ export function initContactForm() {
         const fsRes = await saveContactToFirestore(payload);
         if (fsRes.ok) {
           form.reset();
+          playClickSound();
           showFeedback('Message saved to Cloud Firestore successfully. Thank you for reaching out!');
           return;
         }

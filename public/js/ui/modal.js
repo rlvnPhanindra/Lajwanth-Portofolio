@@ -21,6 +21,15 @@ export function initModalListeners() {
   const closeModal = () => {
     const bodyEl = document.getElementById('modal-body');
     if (bodyEl) {
+      bodyEl.querySelectorAll('video').forEach((vid) => {
+        try {
+          vid.pause();
+          vid.removeAttribute('src');
+          vid.load();
+        } catch {
+          // ignore
+        }
+      });
       bodyEl.querySelectorAll('iframe').forEach((frame) => {
         frame.src = 'about:blank';
       });

@@ -4,7 +4,7 @@
    ========================================================================== */
 
 import { CREDENTIALS } from '../config/portfolio-data.js';
-import { escapeHtml, openDetailModal } from './modal.js';
+import { escapeHtml, openDetailModal } from './modal.js?v=20261205h';
 import { refreshTiltTargets } from './tilt-3d.js';
 
 const PAGE_SIZE = 9;
