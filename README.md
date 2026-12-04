@@ -1,125 +1,91 @@
-# 🚀 Ravuri Lajwanth V N P — Personal Portfolio
+# Lajwanth V N P Ravuri — Developer Portfolio
 
-A premium, dark-themed personal portfolio website built with modern web technologies. Featuring glassmorphism UI panels, animated particle fields, scroll-reveal effects, and a fully responsive design.
+Recruiter-focused developer portfolio built with **vanilla HTML5, CSS3, ES6+ JavaScript**, a **Python Flask** backend API, and **Firebase** (Cloud Firestore, Authentication, Storage, and Hosting).
 
-🌐 **Live Site**: [rlvnphanindra.github.io/Personal-Portofolio](https://rlvnphanindra.github.io/Personal-Portofolio/)
-
-![Portfolio Preview](https://img.shields.io/badge/Status-Live-brightgreen?style=for-the-badge)
-![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+- **Live Portfolio (GitHub Pages):** https://rlvnphanindra.github.io/Lajwanth-Portofolio/
+- **Repository:** https://github.com/rlvnPhanindra/Lajwanth-Portofolio
+- **Contact:** lajwanthvnpravuri@gmail.com | [LinkedIn](https://www.linkedin.com/in/lajwanth-v-n-p-ravuri) | [GitHub](https://github.com/rlvnPhanindra)
 
 ---
 
-## ✨ Features
+## Architecture Overview
 
-- **🎨 Dark Theme Design** — Deep space navy (`#050814`) with electric purple, cyan, and rose accents
-- **🪟 Glassmorphism UI** — Frosted glass panels with `backdrop-filter: blur(24px)` and glow borders
-- **🌌 Particle Field** — Interactive 2,000-point animated background with mouse parallax
-- **⌨️ Typewriter Effect** — Dynamic role titles that type and erase in the hero section
-- **📜 Scroll Animations** — Staggered reveal effects powered by IntersectionObserver
-- **🖼️ Digital Avatar** — AI-generated cyberpunk portrait with gradient glow border
-- **📄 Resume Download** — One-click PDF download with proper headers
-- **📬 Contact Form** — Fully functional via EmailJS with confetti on success
-- **💬 WhatsApp Integration** — Quick-contact floating button
-- **📱 Fully Responsive** — Optimized for desktop, tablet, and mobile
-
----
-
-## 🛠️ Tech Stack
-
-| Category       | Technologies                                                     |
-|----------------|------------------------------------------------------------------|
-| **Framework**  | React 18 + Vite 5                                                |
-| **Language**   | TypeScript 5                                                     |
-| **Styling**    | Tailwind CSS 3, Custom CSS animations, Glassmorphism             |
-| **UI Library** | shadcn/ui, Radix UI primitives, Lucide React icons               |
-| **Forms**      | React Hook Form + Zod validation                                 |
-| **Email**      | EmailJS (backend-less contact form)                               |
-| **Fonts**      | Space Grotesk (display), Inter (body), JetBrains Mono (code)     |
-| **Deployment** | GitHub Pages via GitHub Actions CI/CD                            |
-
----
-
-## 📁 Project Structure
-
-```
-src/
-├── assets/            # Avatar and static assets
-├── components/
-│   ├── ui/            # shadcn/ui base components
-│   ├── Navigation.tsx # Floating glass pill navbar
-│   ├── Hero.tsx       # Particle field + typewriter hero
-│   ├── About.tsx      # Bio card with digital avatar
-│   ├── Projects.tsx   # Interactive project cards
-│   ├── Achievements.tsx # Color-coded achievement grid
-│   ├── Education.tsx  # Vertical timeline
-│   ├── Contact.tsx    # EmailJS form with confetti
-│   ├── Footer.tsx     # Wave divider + social links
-│   └── LoadingScreen.tsx # Animated loading screen
-├── hooks/
-│   ├── useTypewriter.ts   # Typewriter animation hook
-│   └── useScrollReveal.ts # IntersectionObserver hook
-├── pages/
-│   └── Index.tsx      # Main page assembling all sections
-├── App.tsx            # Router + providers
-└── index.css          # Global styles + design tokens
+```text
+Lajwanth-Portofolio/
+├── public/                        # Static frontend (Firebase Hosting & GitHub Pages)
+│   ├── index.html                 # 10-section responsive portfolio
+│   ├── admin.html                 # Firebase Auth + Firestore project manager
+│   ├── 404.html                   # Custom fallback route
+│   ├── resume.pdf                 # Latest resume PDF
+│   ├── css/                       # Design tokens, base reset, grid layout, components
+│   ├── js/
+│   │   ├── config/                # portfolio-data.js + firebase-config.js
+│   │   ├── services/              # api-service.js, firestore-service.js, auth-service.js
+│   │   └── ui/                    # theme, navbar, projects, credentials, modal, contact
+│   └── assets/
+│       ├── images/                # Portrait avatar, OG card, architectural SVG diagrams
+│       ├── docs/                  # Ravuri_Lajwanth_Resume.pdf
+│       └── certifications/        # All 44 verified certificates & awards
+├── backend/
+│   ├── app.py                     # Flask REST API (/api/health, /api/projects, /api/contact)
+│   ├── seed_firestore.py          # Idempotent Firestore project seeder
+│   ├── requirements.txt           # Flask, flask-cors, firebase-admin, pytest, gunicorn
+│   ├── .env.example               # Safe environment template
+│   └── tests/test_app.py          # Pytest endpoint & validation suite
+├── firebase.json                  # Hosting, headers, Firestore & Storage rule mappings
+├── firestore.rules                # Validated public writes + owner-only admin security rules
+├── storage.rules                  # Public read + admin write rules
+└── .github/workflows/deploy.yml   # GitHub Pages CI/CD for ./public
 ```
 
 ---
 
-## 🚀 Getting Started
+## Running Locally (Frontend + Python Flask API)
 
-### Prerequisites
+```powershell
+# 1. Create virtual environment & install dependencies
+python -m venv backend/.venv
+.\backend\.venv\Scripts\Activate.ps1
+pip install -r backend/requirements.txt
 
-- [Node.js](https://nodejs.org/) v18+ & npm
+# 2. Configure local environment (optional Firebase Admin & SMTP credentials)
+Copy-Item backend/.env.example backend/.env
 
-### Local Development
-
-```bash
-# Clone the repository
-git clone https://github.com/rlvnPhanindra/Personal-Portofolio.git
-
-# Navigate to the project
-cd Personal-Portofolio
-
-# Install dependencies
-npm install
-
-# Start the dev server
-npm run dev
+# 3. Start the Flask development server
+python backend/app.py
 ```
 
-The site will be available at `http://localhost:8080`.
+Open `http://127.0.0.1:5000` in your browser.
 
-### Production Build
+### Run Backend Automated Tests
 
-```bash
-npm run build
-npm run preview
+```powershell
+.\backend\.venv\Scripts\python.exe -m pytest -v backend/tests/test_app.py
 ```
 
 ---
 
-## 🌍 Deployment
+## Connecting Your Firebase Project
 
-This project auto-deploys to **GitHub Pages** via a GitHub Actions workflow on every push to `main`.
-
-The CI/CD pipeline:
-1. Installs dependencies (`npm ci`)
-2. Builds the production bundle (`npm run build`)
-3. Deploys the `dist/` folder to GitHub Pages
+1. Go to [Firebase Console](https://console.firebase.google.com/) and click **Create a project**.
+2. Enable **Cloud Firestore**, **Firebase Authentication** (Email/Password provider), and **Firebase Hosting**.
+3. Create your admin user under **Authentication -> Users** matching `lajwanthvnpravuri@gmail.com`.
+4. Copy your Web App SDK config into `public/js/config/firebase-config.js` (`FIREBASE_CONFIG`). *(Web SDK config keys are intentionally public and protected by `firestore.rules`.)*
+5. Copy `.firebaserc.example` to `.firebaserc` and put your Firebase Project ID.
+6. Deploy security rules & hosting:
+   ```bash
+   firebase login
+   firebase deploy --only firestore:rules,storage,hosting
+   ```
+7. *(Optional)* To use Firebase Admin SDK in Flask or seed projects via script:
+   - Download a Service Account JSON from **Project Settings -> Service Accounts** and save it as `backend/serviceAccountKey.json` (gitignored).
+   - Run:
+     ```powershell
+     .\backend\.venv\Scripts\python.exe backend/seed_firestore.py
+     ```
 
 ---
 
-## 📫 Contact
+## Deploying Static Frontend to GitHub Pages
 
-- **Email**: [rlvnphanindra@gmail.com](mailto:rlvnphanindra@gmail.com)
-- **GitHub**: [@rlvnPhanindra](https://github.com/rlvnPhanindra)
-- **LinkedIn**: [Ravuri Lajwanth V N P](https://www.linkedin.com/in/ravuri-lajwanth-v-n-p-064872289/)
-
----
-
-<p align="center">
-  Built with ❤️ by <strong>Ravuri Lajwanth V N P</strong>
-</p>
+Pushing changes to `main` automatically triggers `.github/workflows/deploy.yml`, which uploads and publishes `./public` directly to GitHub Pages without requiring a Node/Vite build step.

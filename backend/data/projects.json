@@ -1,0 +1,137 @@
+[
+  {
+    "id": "edge-vision",
+    "title": "EDGE-VISION",
+    "tagline": "Automated Edge AI Surveillance & Court-Admissible Forensic Evidence Pipeline",
+    "category": "ai-systems",
+    "featured": true,
+    "visibility": "private",
+    "order": 1,
+    "image": "./assets/images/projects/edge-vision.svg",
+    "summary": "EDGE-VISION turns edge surveillance footage into tamper-evident, court-admissible digital proof. An edge device runs YOLOv8n event detection, seals frames into a SHA-256 Merkle tree, anchors the Merkle root on an EVM smart contract, and generates a PDF certificate mapped directly to Section 63 of India's Bharatiya Sakshya Adhiniyam (BSA) 2023.",
+    "highlights": [
+      "Four-layer decoupled pipeline (Detect -> Preserve -> Verify -> Certify) with clean module boundaries.",
+      "Clip-level SHA-256 Merkle sealing lets verifiers prove an individual frame is untampered without exposing full clips.",
+      "Privacy-preserving on-chain anchoring: only the Merkle root and device metadata go on-chain \u2014 never raw video.",
+      "Legal-to-technical mapping: Section 63(4) BSA certificate fields auto-populate with hashes, device ID, and QR tx proof.",
+      "Low-cost hardware targets: ~\u20b91,500\u20132,000 (ESP32-CAM tier) and ~\u20b98,000 (Raspberry Pi 4 edge compute tier)."
+    ],
+    "tech": [
+      "Python 3",
+      "YOLOv8n (ONNX/NCNN)",
+      "OpenCV",
+      "SHA-256 Merkle",
+      "Solidity / Hardhat",
+      "web3.py",
+      "FastAPI",
+      "ReportLab"
+    ],
+    "githubUrl": null,
+    "demoUrl": null
+  },
+  {
+    "id": "interview-vault",
+    "title": "InterviewVault",
+    "tagline": "Structured Interview Intelligence Platform, Privacy-First AI Prep & MCP Server",
+    "category": "fullstack",
+    "featured": true,
+    "visibility": "private",
+    "order": 2,
+    "image": "./assets/images/projects/interview-vault.svg",
+    "summary": "InterviewVault replaces generic interview preparation with verified, company-specific student interview records. Candidates filter across company, role, outcome, difficulty, and date, upload PDFs parsed locally in-browser for zero-storage resume analysis via Gemini 2.5 Flash, and query the corpus externally through an MCP server.",
+    "highlights": [
+      "Multi-facet infinite search combining 6 independent PostgreSQL filters and 3 sort keys in a single query path.",
+      "Typed Gemini 2.5 Flash output via Vercel AI SDK Output.object() + Zod schemas (readiness score, skill gaps, 4-week study plan).",
+      "Privacy-preserving resume parsing: PDF extraction runs client-side with lazy-loaded pdf.js so resume files are never stored.",
+      "Trigger-safe Supabase Auth (OAuth + Email/Password) with protected routes and a 4-step relational submission wizard.",
+      "Exposes normalized interview records programmatically via a Model Context Protocol (MCP) server for external AI agents."
+    ],
+    "tech": [
+      "TypeScript",
+      "PostgreSQL",
+      "Supabase Auth",
+      "Gemini 2.5 Flash",
+      "Vercel AI SDK + Zod",
+      "pdf.js",
+      "MCP Server"
+    ],
+    "githubUrl": null,
+    "demoUrl": null
+  },
+  {
+    "id": "ai-ats-resume-checker",
+    "title": "AI ATS Resume Checker",
+    "tagline": "ATS Compatibility Scoring & Job-Description Keyword Diagnostics",
+    "category": "ai-systems",
+    "featured": false,
+    "visibility": "public",
+    "order": 3,
+    "image": "./assets/images/projects/ats-checker.svg",
+    "summary": "Interactive web tool that parses uploaded PDF and DOCX resumes directly in the browser, compares them against target job descriptions using the Google Gemini API, and delivers structured keyword gap diagnostics.",
+    "highlights": [
+      "Dual-format client parsing supporting PDF (pdfjs-dist) and Word documents (mammoth).",
+      "Analyzes job-description skill alignment, missing terms, and role-fit improvements.",
+      "Responsive UI built cleanly with TypeScript and modular service separation."
+    ],
+    "tech": [
+      "TypeScript",
+      "Next.js",
+      "React",
+      "Google Gemini API",
+      "pdfjs-dist",
+      "mammoth"
+    ],
+    "githubUrl": "https://github.com/rlvnPhanindra/AI_ATS_Resume_checker",
+    "demoUrl": null
+  },
+  {
+    "id": "ai-browser-task-agent",
+    "title": "AI Browser Task Agent",
+    "tagline": "Autonomous Web Workflow Execution with Playwright & Gradio",
+    "category": "automation",
+    "featured": false,
+    "visibility": "public",
+    "order": 4,
+    "image": "./assets/images/projects/browser-agent.svg",
+    "summary": "Containerized Python agent that converts natural-language instructions into multi-step Chromium browser actions via Playwright and browser-use, paired with an interactive Gradio workspace for live monitoring.",
+    "highlights": [
+      "Automates multi-step navigation, DOM extraction, and form interactions from natural prompts.",
+      "Packaged with Docker for reproducible headless Chromium execution across environments.",
+      "Exposes live status updates and trace logs inside a Gradio web interface."
+    ],
+    "tech": [
+      "Python",
+      "Playwright",
+      "browser-use",
+      "Gradio",
+      "Docker"
+    ],
+    "githubUrl": "https://github.com/rlvnPhanindra/AI-Browser-Task-Agent",
+    "demoUrl": null
+  },
+  {
+    "id": "ecommerce-monorepo",
+    "title": "Full-Stack E-Commerce Platform",
+    "tagline": "Modular Next.js Storefront, Node.js REST Backend & Prisma ORM Monorepo",
+    "category": "fullstack",
+    "featured": false,
+    "visibility": "public",
+    "order": 5,
+    "image": "./assets/images/projects/ecommerce.svg",
+    "summary": "End-to-end e-commerce web platform organized as a clean TypeScript monorepo separating the Next.js storefront (packages/frontend) from the Node.js + Prisma REST backend (packages/backend).",
+    "highlights": [
+      "Clean monorepo architecture dividing UI storefront and backend business logic.",
+      "Type-safe relational data modeling for products, carts, and orders with Prisma ORM.",
+      "RESTful API contracts supporting catalog browsing, cart state, and order workflows."
+    ],
+    "tech": [
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "Prisma ORM",
+      "REST APIs"
+    ],
+    "githubUrl": "https://github.com/rlvnPhanindra/E-Commerce-Website-for-Online-Shopping",
+    "demoUrl": null
+  }
+]

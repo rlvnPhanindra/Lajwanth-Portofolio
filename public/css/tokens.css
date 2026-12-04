@@ -1,0 +1,112 @@
+/* ==========================================================================
+   Design Tokens — Futuristic 3D & Glassmorphism UI System (Dark / Light)
+   ========================================================================== */
+
+:root {
+  /* Fonts */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Dark Theme Palette (Default — Cosmic Deep Slate + Luminous Cyan/Teal) */
+  --bg-primary: #060913;
+  --bg-secondary: #0b1120;
+  --bg-elevated: rgba(17, 25, 44, 0.72);
+  --bg-glass-card: rgba(15, 22, 40, 0.62);
+  --bg-glass-card-alt: rgba(19, 28, 49, 0.68);
+  --bg-surface-hover: rgba(28, 39, 68, 0.82);
+  --bg-glass-nav: rgba(10, 15, 29, 0.72);
+  --bg-drawer: #090e1c;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-faint: #64748b;
+
+  --accent: #2dd4bf;
+  --accent-strong: #14b8a6;
+  --accent-secondary: #38bdf8;
+  --accent-tertiary: #818cf8;
+  --accent-contrast: #04211f;
+  --accent-tint: rgba(45, 212, 191, 0.14);
+  --accent-border: rgba(45, 212, 191, 0.36);
+
+  --gradient-hero: linear-gradient(125deg, #ffffff 0%, #99f6e4 46%, #38bdf8 100%);
+  --gradient-accent: linear-gradient(135deg, #2dd4bf 0%, #38bdf8 55%, #818cf8 100%);
+
+  --status-success: #34d399;
+  --status-warning: #fbbf24;
+  --status-danger: #f87171;
+  --status-private: #c084fc;
+  --status-private-bg: rgba(192, 132, 252, 0.14);
+
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.3);
+  --glass-rim: rgba(255, 255, 255, 0.11);
+  --grid-line: rgba(148, 163, 184, 0.055);
+  --glow-primary: rgba(45, 212, 191, 0.22);
+  --glow-secondary: rgba(56, 189, 248, 0.18);
+
+  --shadow-sm: 0 6px 20px rgba(2, 6, 23, 0.38);
+  --shadow-md: 0 16px 40px rgba(2, 6, 23, 0.55);
+  --shadow-lg: 0 28px 70px rgba(2, 6, 23, 0.72);
+  --shadow-glow: 0 0 36px rgba(45, 212, 191, 0.18);
+
+  /* Layout & Spacing */
+  --nav-height: 70px;
+  --container-max: 1180px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 280ms;
+}
+
+[data-theme="light"] {
+  --bg-primary: #f3f6fb;
+  --bg-secondary: #e9eff8;
+  --bg-elevated: rgba(255, 255, 255, 0.85);
+  --bg-glass-card: rgba(255, 255, 255, 0.78);
+  --bg-glass-card-alt: rgba(255, 255, 255, 0.88);
+  --bg-surface-hover: rgba(241, 245, 249, 0.96);
+  --bg-glass-nav: rgba(255, 255, 255, 0.8);
+  --bg-drawer: #ffffff;
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --text-faint: #64748b;
+
+  --accent: #0f766e;
+  --accent-strong: #115e59;
+  --accent-secondary: #0284c7;
+  --accent-tertiary: #4f46e5;
+  --accent-contrast: #ffffff;
+  --accent-tint: rgba(15, 118, 110, 0.1);
+  --accent-border: rgba(15, 118, 110, 0.32);
+
+  --gradient-hero: linear-gradient(125deg, #0f172a 0%, #0f766e 52%, #0284c7 100%);
+  --gradient-accent: linear-gradient(135deg, #0f766e 0%, #0284c7 55%, #4f46e5 100%);
+
+  --status-success: #059669;
+  --status-warning: #b45309;
+  --status-danger: #dc2626;
+  --status-private: #6d28d9;
+  --status-private-bg: rgba(109, 40, 217, 0.1);
+
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.22);
+  --glass-rim: rgba(255, 255, 255, 0.9);
+  --grid-line: rgba(15, 23, 42, 0.045);
+  --glow-primary: rgba(15, 118, 110, 0.14);
+  --glow-secondary: rgba(2, 132, 199, 0.14);
+
+  --shadow-sm: 0 4px 18px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 14px 36px rgba(15, 23, 42, 0.1);
+  --shadow-lg: 0 24px 56px rgba(15, 23, 42, 0.14);
+  --shadow-glow: 0 0 28px rgba(15, 118, 110, 0.14);
+}

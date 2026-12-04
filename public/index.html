@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="NHx5_nZcjbI4MS1ygkIqCI-Xgy6TNM47LkeuBrNEmH4" />
+  <title>Lajwanth V N P Ravuri — Aspiring Software Developer &amp; Full-Stack Engineer</title>
+  <meta name="description" content="Portfolio of Lajwanth V N P Ravuri — B.Tech IT student (CGPA 8.82, 2027) building AI systems, forensic edge pipelines (EDGE-VISION), and full-stack products (InterviewVault)." />
+  <meta name="author" content="Lajwanth V N P Ravuri" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Lajwanth V N P Ravuri — Aspiring Software Developer" />
+  <meta property="og:description" content="Full-Stack Development, Applied AI, Edge Systems &amp; Backend Engineering. Featuring EDGE-VISION and InterviewVault." />
+  <meta property="og:image" content="./assets/images/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="./assets/images/og-image.png" />
+
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/images/favicon.png" />
+  <link rel="alternate icon" href="./favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio_theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./css/tokens.css?v=20261204c" />
+  <link rel="stylesheet" href="./css/base.css?v=20261204c" />
+  <link rel="stylesheet" href="./css/layout.css?v=20261204c" />
+  <link rel="stylesheet" href="./css/components.css?v=20261204c" />
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Header & Sticky Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-bar">
+      <a class="brand-mark" href="#hero" aria-label="Lajwanth Ravuri home">
+        <span class="brand-mark__badge" aria-hidden="true">LR</span>
+        <span>Lajwanth Ravuri</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#skills">Skills</a>
+        <a class="nav-link" href="#experience">Experience</a>
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#education">Education</a>
+        <a class="nav-link" href="#credentials">Credentials</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn--ghost btn--sm nav-resume-btn" href="./resume.pdf" download="Ravuri_Lajwanth_Resume.pdf" aria-label="Download Resume PDF">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Resume</span>
+        </a>
+
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch color theme" aria-pressed="false" title="Toggle Dark/Light Theme">
+          <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn hamburger-btn" id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Opaque Mobile Navigation Drawer -->
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
+    <a class="nav-link" href="#about">About Me</a>
+    <a class="nav-link" href="#skills">Technical Skills</a>
+    <a class="nav-link" href="#experience">Experience</a>
+    <a class="nav-link" href="#projects">Featured Projects</a>
+    <a class="nav-link" href="#education">Education</a>
+    <a class="nav-link" href="#credentials">Achievements &amp; Certifications</a>
+    <a class="nav-link" href="#contact">Contact</a>
+    <a class="btn btn--primary" href="./resume.pdf" download="Ravuri_Lajwanth_Resume.pdf">Download Resume (PDF)</a>
+  </nav>
+
+  <main id="main-content">
+    <!-- 1. HERO SECTION -->
+    <section class="hero" id="hero">
+      <canvas class="hero__bg-canvas" id="hero-bg-canvas" aria-hidden="true"></canvas>
+      <div class="container hero__grid">
+        <div class="hero__content hero-stagger">
+          <div class="hero__status">
+            <span class="hero__status-dot" aria-hidden="true"></span>
+            <span>B.Tech IT ’27 • NIT Calicut Research Intern ’26 • Open to SWE Roles</span>
+          </div>
+
+          <h1 class="hero__title">Lajwanth V N P Ravuri</h1>
+
+          <p class="hero__role">
+            <span id="typewriter-role">Aspiring Software Developer</span>
+          </p>
+
+          <p class="hero__summary">
+            I engineer resilient backend systems, full-stack applications, applied AI workflows, and cryptographic security protocols — from lightweight VANET signcryption at <strong>NIT Calicut</strong> to forensic edge pipelines (<strong>EDGE-VISION</strong>) and <strong>InterviewVault</strong>.
+          </p>
+
+          <div class="hero__cta-row">
+            <a class="btn btn--primary" href="#projects">Explore Projects</a>
+            <a class="btn btn--secondary" href="./resume.pdf" download="Ravuri_Lajwanth_Resume.pdf">Download Resume</a>
+            <a class="btn btn--ghost" href="#contact">Contact Me</a>
+          </div>
+
+          <div class="hero__metrics" aria-label="Key academic and engineering highlights">
+            <div class="metric-pill">
+              <div class="metric-pill__value">8.82</div>
+              <div class="metric-pill__label">B.Tech IT CGPA</div>
+            </div>
+            <div class="metric-pill">
+              <div class="metric-pill__value">3</div>
+              <div class="metric-pill__label">Internships (NITC+)</div>
+            </div>
+            <div class="metric-pill">
+              <div class="metric-pill__value">5+</div>
+              <div class="metric-pill__label">Full-Stack &amp; AI Builds</div>
+            </div>
+            <div class="metric-pill">
+              <div class="metric-pill__value">OCI + AWS</div>
+              <div class="metric-pill__label">Cloud &amp; GenAI Certified</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero-3d-orbit js-tilt" data-tilt-max="8">
+            <canvas class="hero__canvas" id="hero-3d-canvas" width="440" height="440" aria-hidden="true"></canvas>
+            <div class="portrait-stage">
+              <div class="portrait-frame">
+                <img src="./assets/images/avatar.png" alt="Portrait of Lajwanth V N P Ravuri" width="260" height="260" />
+              </div>
+              <span class="floating-badge floating-badge--top">NIT Calicut ’26</span>
+              <span class="floating-badge floating-badge--bottom">CGPA 8.82 • IT ’27</span>
+            </div>
+          </div>
+          <div class="social-strip" aria-label="Social links">
+            <a class="social-chip" href="https://github.com/rlvnPhanindra" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="social-chip" href="https://www.linkedin.com/in/lajwanth-v-n-p-ravuri" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="social-chip" href="mailto:lajwanthvnpravuri@gmail.com">Email</a>
+            <a class="social-chip" href="https://wa.me/919392750400" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <a class="hero__scroll-indicator" href="#about" aria-label="Scroll to About Me section">
+        <span class="scroll-mouse" aria-hidden="true">
+          <span class="scroll-mouse__wheel"></span>
+        </span>
+        <span>Scroll</span>
+      </a>
+    </section>
+
+    <!-- 2. ABOUT ME -->
+    <section class="section section--alt" id="about">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">01 // About Me</span>
+          <h2 class="section__title">Engineering Systems That Hold Up Under Real Constraints</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="card reveal">
+            <p style="margin-bottom: 1rem; color: var(--text-secondary);">
+              I am a <strong>B.Tech Information Technology</strong> undergraduate at <strong>Lakireddy Bali Reddy College of Engineering</strong> (Class of 2027, CGPA <strong>8.82</strong>) in Andhra Pradesh, India. Across three internships — including my summer research internship at <strong>NIT Calicut</strong> implementing C++20/MIRACL Core VANET authentication schemes — and full-stack AI builds, I turn complex requirements into verifiable software.
+            </p>
+            <p style="margin-bottom: 1rem; color: var(--text-secondary);">
+              My work spans <strong>Backend Engineering</strong>, <strong>Full-Stack Web Systems</strong>, and <strong>Applied AI / Computer Vision</strong>. Whether optimizing Raspberry Pi / ESP32-CAM inference with SHA-256 Merkle verification in <em>EDGE-VISION</em> or structuring validated Gemini JSON workflows over PostgreSQL and MCP in <em>InterviewVault</em>, I prioritize clear interfaces, verifiable outputs, and thoughtful privacy boundaries.
+            </p>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">
+              Active in technical hackathons and developer communities — earning Top-3 recognition at JNANA MANTHANA 2K25, Best Performer at LinguaSpark 2K25, and volunteering with Swecha AP.
+            </p>
+          </div>
+
+          <div class="card reveal">
+            <h3 style="font-size: 1.12rem; margin-bottom: 1rem;">Core Focus Areas</h3>
+            <ul class="timeline-card__bullets">
+              <li><strong>Software Engineering:</strong> Modular architectures, clean API contracts, automated testing, and maintainable repositories.</li>
+              <li><strong>Full-Stack Development:</strong> Responsive interfaces paired with Node.js, Python Flask / FastAPI, PostgreSQL, and Firebase Firestore.</li>
+              <li><strong>Artificial Intelligence &amp; ML:</strong> Structured LLM outputs, Gemini API workflows, RAG/ATS evaluation, and YOLOv8n edge inference.</li>
+              <li><strong>Backend &amp; Problem Solving:</strong> Relational modeling, cryptographic integrity pipelines, cloud foundations (AWS &amp; OCI), and DSA.</li>
+            </ul>
+            <div class="tag-list" style="margin-top: 1.25rem;">
+              <span class="tag tag--accent">Location: Andhra Pradesh, IN</span>
+              <span class="tag">Graduating: 2027</span>
+              <span class="tag">CGPA: 8.82</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TECHNICAL SKILLS (No fake percentages) -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">02 // Technical Skills</span>
+          <h2 class="section__title">Practical Stack Organized by Engineering Layer</h2>
+          <p class="section__subtitle">Tools and technologies applied across internships, production-style projects, and cloud certifications.</p>
+        </div>
+
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. EXPERIENCE TIMELINE -->
+    <section class="section section--alt" id="experience">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">03 // Experience</span>
+          <h2 class="section__title">Research &amp; Industry Internships</h2>
+          <p class="section__subtitle">Applied cryptography research at NIT Calicut, embedded IoT systems integration, and user-centered product design.</p>
+        </div>
+
+        <div class="timeline" id="experience-list"></div>
+      </div>
+    </section>
+
+    <!-- 5. PROJECTS -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">04 // Projects</span>
+          <h2 class="section__title">Featured Systems &amp; Full-Stack Builds</h2>
+          <p class="section__subtitle">Highlighting <strong>EDGE-VISION</strong> and <strong>InterviewVault</strong> alongside open-source repositories on GitHub.</p>
+        </div>
+
+        <div class="filter-bar reveal">
+          <div class="pill-group" id="project-filters" role="group" aria-label="Filter projects by category">
+            <button class="filter-pill is-active" type="button" data-filter="all">All Projects</button>
+            <button class="filter-pill" type="button" data-filter="ai-systems">AI &amp; Edge Systems</button>
+            <button class="filter-pill" type="button" data-filter="fullstack">Full-Stack Web</button>
+            <button class="filter-pill" type="button" data-filter="automation">Automation &amp; Agents</button>
+          </div>
+          <span class="mono" style="font-size: 0.8rem; color: var(--text-muted);" id="projects-source-badge">Loaded verified portfolio catalog</span>
+        </div>
+
+        <!-- Featured Spotlights -->
+        <div class="projects-featured-grid" id="featured-projects-grid"></div>
+
+        <!-- Remaining Projects -->
+        <div class="projects-grid" id="other-projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. EDUCATION -->
+    <section class="section section--alt" id="education">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">05 // Education</span>
+          <h2 class="section__title">Academic Foundation</h2>
+        </div>
+
+        <div class="timeline" id="education-list"></div>
+      </div>
+    </section>
+
+    <!-- 7 & 8. ACHIEVEMENTS & CERTIFICATIONS -->
+    <section class="section" id="credentials">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">06 // Achievements &amp; Certifications</span>
+          <h2 class="section__title">Verified Credentials, Hackathons &amp; Cloud Certifications</h2>
+          <p class="section__subtitle">Separated cleanly into competitive achievements, technical certifications, and workshops — inspect any certificate document directly.</p>
+        </div>
+
+        <div class="filter-bar reveal">
+          <div class="pill-group" id="credential-tabs" role="tablist" aria-label="Credential categories">
+            <button class="filter-pill is-active" type="button" role="tab" aria-selected="true" data-tab="highlights">Key Highlights</button>
+            <button class="filter-pill" type="button" role="tab" aria-selected="false" data-tab="certifications">Technical Certifications</button>
+            <button class="filter-pill" type="button" role="tab" aria-selected="false" data-tab="achievements">Hackathons &amp; Awards</button>
+            <button class="filter-pill" type="button" role="tab" aria-selected="false" data-tab="workshops">Workshops &amp; Community</button>
+            <button class="filter-pill" type="button" role="tab" aria-selected="false" data-tab="all">All (44)</button>
+          </div>
+          <input class="search-input" id="credential-search" type="search" placeholder="Search issuer, title, or year..." aria-label="Search certifications and achievements" />
+        </div>
+
+        <div class="credentials-grid" id="credentials-grid"></div>
+        <div class="pagination-bar" id="credentials-pagination"></div>
+      </div>
+    </section>
+
+    <!-- 9. CONTACT -->
+    <section class="section section--alt" id="contact">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="section__eyebrow">07 // Contact</span>
+          <h2 class="section__title">Let’s Connect on Internships, Projects &amp; Engineering Roles</h2>
+          <p class="section__subtitle">Send a message directly via the form (backed by Flask API &amp; Cloud Firestore) or reach out on Email / LinkedIn / WhatsApp.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="form-grid reveal">
+            <div class="contact-item">
+              <div>
+                <div class="contact-item__label">Email</div>
+                <div class="contact-item__value">
+                  <a href="mailto:lajwanthvnpravuri@gmail.com">lajwanthvnpravuri@gmail.com</a>
+                </div>
+              </div>
+              <button class="btn btn--ghost btn--sm" id="copy-email-btn" type="button">Copy</button>
+            </div>
+
+            <div class="contact-item">
+              <div>
+                <div class="contact-item__label">Phone / WhatsApp</div>
+                <div class="contact-item__value">
+                  <a href="tel:+919392750400">+91 93927 50400</a>
+                </div>
+              </div>
+              <a class="btn btn--secondary btn--sm" href="https://wa.me/919392750400" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+
+            <div class="contact-item">
+              <div>
+                <div class="contact-item__label">LinkedIn &amp; GitHub</div>
+                <div class="contact-item__value">rlvnPhanindra</div>
+              </div>
+              <div style="display:flex; gap:0.45rem;">
+                <a class="btn btn--ghost btn--sm" href="https://www.linkedin.com/in/lajwanth-v-n-p-ravuri" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a class="btn btn--ghost btn--sm" href="https://github.com/rlvnPhanindra" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div>
+                <div class="contact-item__label">Location</div>
+                <div class="contact-item__value">Andhra Pradesh, India (UTC+05:30)</div>
+              </div>
+              <a class="btn btn--primary btn--sm" href="./resume.pdf" download="Ravuri_Lajwanth_Resume.pdf">Resume PDF</a>
+            </div>
+          </div>
+
+          <form class="card reveal" id="contact-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="contact-name">Your Name</label>
+                <input class="input" id="contact-name" name="name" type="text" required minlength="2" maxlength="100" placeholder="Recruiter / Hiring Manager / Collaborator" />
+              </div>
+
+              <div class="field">
+                <label for="contact-email">Email Address</label>
+                <input class="input" id="contact-email" name="email" type="email" required maxlength="140" placeholder="you@company.com" />
+              </div>
+
+              <div class="field">
+                <label for="contact-subject">Subject</label>
+                <input class="input" id="contact-subject" name="subject" type="text" required minlength="3" maxlength="160" placeholder="Internship opportunity / EDGE-VISION demo request" />
+              </div>
+
+              <div class="field">
+                <label for="contact-message">Message</label>
+                <textarea class="textarea" id="contact-message" name="message" required minlength="10" maxlength="3000" placeholder="Share role details, timeline, or which private repository walkthrough you would like to inspect..."></textarea>
+              </div>
+
+              <!-- Honeypot spam trap -->
+              <div class="sr-only" aria-hidden="true">
+                <label for="contact-company-hp">Leave blank</label>
+                <input id="contact-company-hp" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div class="form-feedback" id="contact-feedback" role="status" aria-live="polite"></div>
+
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+                <button class="btn btn--primary" id="contact-submit-btn" type="submit">Send Message</button>
+                <span class="mono" style="font-size:0.76rem; color:var(--text-muted);" id="contact-transport-hint">Validated via Flask API &amp; Firestore</span>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. FOOTER -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a class="brand-mark" href="#hero" style="margin-bottom:0.75rem;">
+            <span class="brand-mark__badge" aria-hidden="true">LR</span>
+            <span>Lajwanth V N P Ravuri</span>
+          </a>
+          <p style="color:var(--text-muted); font-size:0.92rem; max-width:38ch;">
+            Aspiring Software Developer specializing in Full-Stack Web Applications, Applied AI, Edge Computing, and Cloud Foundations.
+          </p>
+        </div>
+
+        <div>
+          <h3 style="font-size:0.95rem; margin-bottom:0.75rem;">Sections</h3>
+          <ul style="display:grid; gap:0.45rem; font-size:0.9rem; color:var(--text-muted);">
+            <li><a href="#about">About Me</a></li>
+            <li><a href="#skills">Technical Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#credentials">Certifications</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 style="font-size:0.95rem; margin-bottom:0.75rem;">Connect &amp; Manage</h3>
+          <ul style="display:grid; gap:0.45rem; font-size:0.9rem; color:var(--text-muted);">
+            <li><a href="https://github.com/rlvnPhanindra" target="_blank" rel="noopener noreferrer">GitHub (@rlvnPhanindra)</a></li>
+            <li><a href="https://www.linkedin.com/in/lajwanth-v-n-p-ravuri" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a></li>
+            <li><a href="https://www.instagram.com/_its_me_urstyl_phani_/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="./resume.pdf" download="Ravuri_Lajwanth_Resume.pdf">Download Resume (PDF)</a></li>
+            <li><a href="./admin.html">Portfolio Admin Console</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© <span id="current-year">2026</span> Lajwanth V N P Ravuri. Built with HTML5, CSS3, ES6+ JS, Python Flask &amp; Firebase.</span>
+        <a class="btn btn--ghost btn--sm" href="#hero">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back-to-Top -->
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Scroll back to top" title="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <!-- Project Case Study & Certificate Preview Modal -->
+  <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span class="mono" id="modal-eyebrow" style="font-size:0.78rem; color:var(--accent);"></span>
+          <h3 id="modal-title" style="font-size:1.45rem; margin-top:0.25rem;"></h3>
+        </div>
+        <button class="icon-btn" id="modal-close-btn" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js?v=20261204c"></script>
+</body>
+</html>

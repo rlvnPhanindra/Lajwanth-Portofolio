@@ -1,0 +1,37 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwnerAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'lajwanthvnpravuri@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    // Portfolio projects: public read, admin-only write
+    match /projects/{projectId} {
+      allow read: if true;
+      allow create, update, delete: if isOwnerAdmin();
+    }
+
+    // Contact form submissions: validated public create, admin-only read/manage
+    match /contact_messages/{messageId} {
+      allow create: if request.resource.data.keys().hasAll(['name', 'email', 'subject', 'message'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.email is string
+        && request.resource.data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$')
+        && request.resource.data.email.size() <= 140
+        && request.resource.data.subject is string
+        && request.resource.data.subject.size() >= 3
+        && request.resource.data.subject.size() <= 160
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 10
+        && request.resource.data.message.size() <= 3000;
+
+      allow read, update, delete: if isOwnerAdmin();
+    }
+  }
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Admin Console — Lajwanth V N P Ravuri</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+  <link rel="alternate icon" href="./favicon.ico" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-mark" href="./index.html">
+        <span class="brand-mark__badge" aria-hidden="true">LR</span>
+        <span>Portfolio Admin</span>
+      </a>
+      <div class="nav-actions">
+        <a class="btn btn--ghost btn--sm" href="./index.html">← Back to Portfolio</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container" style="max-width: 820px;">
+      <div class="section__header">
+        <span class="section__eyebrow">Firebase Auth + Firestore Admin</span>
+        <h1 class="section__title" style="font-size: 2rem;">Dynamic Portfolio Manager</h1>
+        <p class="section__subtitle">
+          Sign in with your configured Firebase Admin email/password or manage projects locally when running the Flask backend.
+        </p>
+      </div>
+
+      <div class="card" id="admin-auth-card" style="margin-bottom: 1.5rem;">
+        <h2 style="font-size: 1.2rem; margin-bottom: 0.75rem;">Authentication</h2>
+        <p id="admin-status-text" style="color: var(--text-muted); margin-bottom: 1rem;">
+          Checking Firebase Auth configuration...
+        </p>
+
+        <form class="form-grid" id="admin-login-form">
+          <div class="field">
+            <label for="admin-email">Admin Email</label>
+            <input class="input" id="admin-email" type="email" required placeholder="lajwanthvnpravuri@gmail.com" />
+          </div>
+          <div class="field">
+            <label for="admin-password">Password</label>
+            <input class="input" id="admin-password" type="password" required placeholder="••••••••" />
+          </div>
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <button class="btn btn--primary" type="submit">Sign In with Firebase</button>
+            <button class="btn btn--secondary" id="admin-signout-btn" type="button" style="display:none;">Sign Out</button>
+          </div>
+        </form>
+        <div class="form-feedback" id="admin-auth-feedback" style="margin-top:0.85rem;"></div>
+      </div>
+
+      <div class="card" id="admin-projects-card">
+        <h2 style="font-size: 1.2rem; margin-bottom: 0.75rem;">Add Project Entry (Firestore / Flask API)</h2>
+        <form class="form-grid" id="admin-project-form">
+          <div class="field">
+            <label for="proj-title">Project Title</label>
+            <input class="input" id="proj-title" required placeholder="Project Name" />
+          </div>
+          <div class="field">
+            <label for="proj-category">Category</label>
+            <select class="select" id="proj-category">
+              <option value="ai-systems">AI &amp; Edge Systems</option>
+              <option value="fullstack">Full-Stack Web</option>
+              <option value="automation">Automation &amp; Agents</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="proj-summary">Short Summary</label>
+            <textarea class="textarea" id="proj-summary" required placeholder="Recruiter-focused summary of problem, architecture, and impact..."></textarea>
+          </div>
+          <div class="field">
+            <label for="proj-tech">Tech Stack (comma separated)</label>
+            <input class="input" id="proj-tech" required placeholder="Python, Flask, Firebase Firestore" />
+          </div>
+          <div class="field">
+            <label for="proj-repo">GitHub URL (leave blank if Private Repository)</label>
+            <input class="input" id="proj-repo" type="url" placeholder="https://github.com/rlvnPhanindra/..." />
+          </div>
+          <button class="btn btn--primary" type="submit">Publish Project</button>
+        </form>
+        <div class="form-feedback" id="admin-project-feedback" style="margin-top:0.85rem;"></div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="./js/admin.js"></script>
+</body>
+</html>
