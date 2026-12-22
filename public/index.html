@@ -26,18 +26,21 @@
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem('portfolio_theme');
+        var saved = localStorage.getItem('portfolio_theme_override');
         if (saved === 'light' || saved === 'dark') {
           document.documentElement.setAttribute('data-theme', saved);
+          return;
         }
+        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        document.documentElement.setAttribute('data-theme', prefersLight ? 'light' : 'dark');
       } catch (e) {}
     })();
   </script>
 
-  <link rel="stylesheet" href="./css/tokens.css?v=20261222f" />
-  <link rel="stylesheet" href="./css/base.css?v=20261222f" />
-  <link rel="stylesheet" href="./css/layout.css?v=20261222f" />
-  <link rel="stylesheet" href="./css/components.css?v=20261222f" />
+  <link rel="stylesheet" href="./css/tokens.css?v=20261222g" />
+  <link rel="stylesheet" href="./css/base.css?v=20261222g" />
+  <link rel="stylesheet" href="./css/layout.css?v=20261222g" />
+  <link rel="stylesheet" href="./css/components.css?v=20261222g" />
 </head>
 <body>
   <canvas class="global-3d-canvas" id="global-3d-canvas" aria-hidden="true"></canvas>
@@ -524,6 +527,6 @@
     </div>
   </div>
 
-  <script type="module" src="./js/main.js?v=20261222f"></script>
+  <script type="module" src="./js/main.js?v=20261222g"></script>
 </body>
 </html>
