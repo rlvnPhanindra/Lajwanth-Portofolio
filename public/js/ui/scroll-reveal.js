@@ -13,11 +13,19 @@ export function observeReveals() {
     });
   });
 
-  const reveals = Array.from(document.querySelectorAll('.reveal:not(.is-visible)'));
-  if (!reveals.length) return;
+  const eduItems = Array.from(document.querySelectorAll('.edu-timeline__item:not(.is-visible)'));
+  eduItems.forEach((el, idx) => {
+    el.style.setProperty('--edu-index', String(idx));
+  });
+
+  const targets = [
+    ...Array.from(document.querySelectorAll('.reveal:not(.is-visible)')),
+    ...eduItems
+  ];
+  if (!targets.length) return;
 
   if (!('IntersectionObserver' in window)) {
-    reveals.forEach((el) => el.classList.add('is-visible'));
+    targets.forEach((el) => el.classList.add('is-visible'));
     return;
   }
 
@@ -25,17 +33,37 @@ export function observeReveals() {
     revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
             entry.target.classList.add('is-visible');
             revealObserver.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.06, rootMargin: '0px 0px -20px 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
     );
   }
 
-  reveals.forEach((el) => revealObserver.observe(el));
+  targets.forEach((el) => revealObserver.observe(el));
+}
+
+export function initEduTimelineProgress() {
+  const timelines = Array.from(document.querySelectorAll('.edu-timeline'));
+  if (!timelines.length) return;
+
+  const updateProgress = () => {
+    const vh = window.innerHeight || 900;
+    const anchorY = vh * 0.68;
+    timelines.forEach((timeline) => {
+      const rect = timeline.getBoundingClientRect();
+      const raw = (anchorY - rect.top) / Math.max(1, rect.height);
+      const pct = Math.max(0, Math.min(1, raw)) * 100;
+      timeline.style.setProperty('--edu-progress', `${pct.toFixed(1)}%`);
+    });
+  };
+
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress, { passive: true });
+  updateProgress();
 }
 
 export function initScrollReveal() {

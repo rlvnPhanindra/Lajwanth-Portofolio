@@ -2,11 +2,11 @@
    Dynamic Projects Grid, Filtering & Architecture Case Study Modal
    ========================================================================== */
 
-import { PROJECTS } from '../config/portfolio-data.js';
+import { PROJECTS } from '../config/portfolio-data.js?v=20261222f';
 import { fetchProjectsFromApi } from '../services/api-service.js';
 import { fetchProjectsFromFirestore } from '../services/firestore-service.js';
-import { escapeHtml, openDetailModal } from './modal.js?v=20261205h';
-import { refreshTiltTargets } from './tilt-3d.js';
+import { escapeHtml, openDetailModal } from './modal.js?v=20261222f';
+import { refreshTiltTargets } from './tilt-3d.js?v=20261222f';
 
 let activeFilter = 'all';
 let loadedProjects = [...PROJECTS];

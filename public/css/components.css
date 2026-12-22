@@ -69,6 +69,56 @@
   font-size: 0.84rem;
 }
 
+/* Contact Channel Send Buttons — WhatsApp (Green) & Gmail (Red) */
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.contact-actions .btn {
+  flex: 1 1 180px;
+}
+
+.btn--whatsapp {
+  background: linear-gradient(135deg, #25d366 0%, #16a34a 100%);
+  color: #052e16;
+  font-weight: 700;
+  border-color: rgba(37, 211, 102, 0.55);
+  box-shadow: 0 8px 22px rgba(37, 211, 102, 0.28);
+}
+
+.btn--whatsapp:hover {
+  background: linear-gradient(135deg, #2fe072 0%, #15803d 100%);
+  color: #031f0f;
+  box-shadow: 0 12px 28px rgba(37, 211, 102, 0.4);
+}
+
+.btn--gmail {
+  background: linear-gradient(135deg, #ea4335 0%, #c5221f 100%);
+  color: #ffffff;
+  font-weight: 700;
+  border-color: rgba(234, 67, 53, 0.55);
+  box-shadow: 0 8px 22px rgba(234, 67, 53, 0.28);
+}
+
+.btn--gmail:hover {
+  background: linear-gradient(135deg, #f25144 0%, #b31412 100%);
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(234, 67, 53, 0.42);
+}
+
+.gmail-icon-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #ffffff;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
 .icon-btn {
   display: inline-grid;
   place-items: center;
@@ -90,29 +140,86 @@
   transform: translateY(-1px);
 }
 
-/* Navbar Items & Mobile Drawer */
+/* Navbar Items, Sliding Active Indicator & Mobile Drawer */
+.nav-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0;
+  border-radius: var(--radius-sm);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  background: linear-gradient(135deg, rgba(45, 212, 191, 0.22) 0%, rgba(56, 189, 248, 0.2) 55%, rgba(129, 140, 248, 0.2) 100%);
+  border: 1px solid rgba(45, 212, 191, 0.36);
+  box-shadow: 0 6px 20px rgba(45, 212, 191, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+              width 420ms cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 220ms var(--ease-out);
+}
+
+[data-theme="light"] .nav-indicator {
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.13) 0%, rgba(2, 132, 199, 0.12) 55%, rgba(79, 70, 229, 0.13) 100%);
+  border-color: rgba(15, 118, 110, 0.28);
+  box-shadow: 0 4px 14px rgba(15, 118, 110, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.nav-indicator.is-visible {
+  opacity: 1;
+}
+
 .nav-link {
   position: relative;
+  z-index: 1;
   padding: 0.45rem 0.82rem;
   border-radius: var(--radius-sm);
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--text-muted);
+  white-space: nowrap;
   transition: color var(--duration-fast),
               background-color var(--duration-fast),
-              box-shadow var(--duration-fast);
+              height 340ms var(--ease-out),
+              padding 340ms var(--ease-out),
+              flex 340ms var(--ease-out);
 }
 
 .nav-link:hover {
   color: var(--text-primary);
-  background: var(--accent-tint);
+  background: rgba(148, 163, 184, 0.08);
 }
 
-.nav-link.is-active {
-  color: var(--accent-contrast);
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
+.nav-links .nav-link.is-active {
+  color: var(--text-primary);
   font-weight: 600;
-  box-shadow: 0 4px 16px var(--glow-primary);
+  background: transparent;
+}
+
+[data-theme="light"] .nav-links .nav-link.is-active {
+  color: var(--accent);
+}
+
+@media (min-width: 900px) {
+  .site-header.is-docked .nav-links .nav-link {
+    flex: 1 1 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding-inline: 0.5rem;
+    font-size: 0.9rem;
+    text-align: center;
+    border-radius: 11px;
+  }
+
+  .site-header.is-docked .nav-indicator {
+    border-radius: 11px;
+  }
+
+  .site-header.is-docked .nav-links .nav-link:hover:not(.is-active) {
+    background: rgba(148, 163, 184, 0.1);
+  }
 }
 
 .mobile-drawer {
@@ -840,6 +947,322 @@
   position: absolute;
   left: 0;
   color: var(--accent);
+}
+
+/* ==========================================================================
+   Alternating Vertical Education Timeline Cards, Arrows, Nodes & Transitions
+   (Adapted from react-vertical-timeline-component aesthetic into Glass UI)
+   ========================================================================== */
+
+@keyframes edu-node-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.32) rotate(-14deg);
+  }
+  62% {
+    opacity: 1;
+    transform: scale(1.1) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.edu-timeline__node {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  position: relative;
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 30% 25%, rgba(36, 33, 68, 0.96), rgba(11, 16, 33, 0.96));
+  color: var(--edu-accent);
+  box-shadow:
+    0 0 0 3px var(--bg-primary),
+    0 0 0 5px var(--edu-accent),
+    0 0 22px var(--edu-glow);
+  opacity: 0;
+  transform: scale(0.32);
+  margin-top: 0.15rem;
+}
+
+[data-theme="light"] .edu-timeline__node {
+  background: linear-gradient(145deg, #ffffff 0%, #eff6ff 100%);
+  box-shadow:
+    0 0 0 3px var(--bg-primary),
+    0 0 0 5px var(--edu-accent),
+    0 8px 20px rgba(15, 23, 42, 0.14);
+}
+
+.edu-timeline__node-inner {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.edu-timeline__node svg {
+  width: 21px;
+  height: 21px;
+}
+
+.edu-timeline__item.is-visible .edu-timeline__node {
+  animation: edu-node-pop 0.68s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.edu-timeline__date {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: start;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--edu-accent);
+  padding-top: 0.25rem;
+  opacity: 0;
+  transform: translateX(18px);
+  transition:
+    opacity 0.58s var(--ease-out) 140ms,
+    transform 0.68s cubic-bezier(0.16, 1, 0.3, 1) 140ms;
+}
+
+.edu-timeline__item.is-visible .edu-timeline__date {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.edu-timeline__content {
+  grid-column: 2;
+  grid-row: 2;
+  position: relative;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  gap: 0.78rem;
+  padding: 1.45rem 1.55rem 1.5rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(155deg, rgba(29, 24, 54, 0.86) 0%, rgba(14, 19, 38, 0.9) 100%);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-bottom: 3px solid var(--edu-accent);
+  box-shadow: var(--shadow-md), 0 0 28px rgba(2, 6, 23, 0.28), inset 0 1px 0 var(--glass-rim);
+  opacity: 0;
+  transform: translateX(34px) scale(0.96);
+  transition:
+    opacity 0.64s var(--ease-out) 90ms,
+    transform 0.74s cubic-bezier(0.16, 1, 0.3, 1) 90ms,
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+[data-theme="light"] .edu-timeline__content {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.95) 0%, rgba(241, 245, 249, 0.95) 100%);
+  border-color: rgba(15, 23, 42, 0.1);
+  border-bottom: 3px solid var(--edu-accent);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.edu-timeline__item.is-visible .edu-timeline__content {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+.edu-timeline__item.is-visible .edu-timeline__content:hover {
+  transform: translateY(-4px) scale(1.008);
+  border-color: var(--edu-accent);
+  box-shadow: var(--shadow-lg), 0 0 32px var(--edu-glow), inset 0 1px 0 var(--glass-rim);
+}
+
+.edu-timeline__content--featured {
+  border-color: rgba(45, 212, 191, 0.48);
+  box-shadow:
+    var(--shadow-md),
+    0 0 36px rgba(45, 212, 191, 0.16),
+    inset 0 1px 0 rgba(153, 246, 228, 0.22);
+}
+
+[data-theme="light"] .edu-timeline__content--featured {
+  border-color: rgba(15, 118, 110, 0.42);
+  box-shadow:
+    var(--shadow-md),
+    0 0 28px rgba(15, 118, 110, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.edu-timeline__item--featured .edu-timeline__arrow {
+  border-color: rgba(45, 212, 191, 0.48);
+}
+
+[data-theme="light"] .edu-timeline__item--featured .edu-timeline__arrow {
+  border-color: rgba(15, 118, 110, 0.42);
+}
+
+/* Speech-bubble directional caret pointing toward the vertical spine */
+.edu-timeline__arrow {
+  position: absolute;
+  top: 1.05rem;
+  left: -8px;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  background: #1b1734;
+  border-left: 1px solid rgba(148, 163, 184, 0.22);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  transform: rotate(45deg);
+  pointer-events: none;
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+[data-theme="light"] .edu-timeline__arrow {
+  background: #f9fbfd;
+  border-left-color: rgba(15, 23, 42, 0.12);
+  border-bottom-color: rgba(15, 23, 42, 0.12);
+}
+
+.edu-timeline__content:hover .edu-timeline__arrow {
+  border-color: var(--edu-accent);
+}
+
+.edu-timeline__head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.edu-timeline__degree {
+  font-size: clamp(1.12rem, 2vw, 1.32rem);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.edu-timeline__institution {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.edu-timeline__score {
+  align-self: flex-start;
+  border-radius: 10px;
+  background: rgba(148, 163, 184, 0.1);
+  border-color: var(--edu-accent);
+  color: var(--edu-accent);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.edu-timeline__points {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-left: 0.2rem;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.edu-timeline__points li {
+  position: relative;
+  padding-left: 1.05rem;
+  line-height: 1.55;
+}
+
+.edu-timeline__points li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--edu-accent);
+  font-weight: 700;
+}
+
+/* Desktop Alternating Two-Column Layout & Opposite Slide-In Transitions */
+@media (min-width: 900px) {
+  .edu-timeline__node {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    width: 60px;
+    height: 60px;
+    margin-top: 0.35rem;
+    box-shadow:
+      0 0 0 4px var(--bg-primary),
+      0 0 0 6px var(--edu-accent),
+      0 0 28px var(--edu-glow);
+  }
+
+  .edu-timeline__node svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .edu-timeline__content {
+    grid-row: 1;
+    padding: 1.65rem 1.8rem 1.7rem;
+  }
+
+  .edu-timeline__arrow {
+    top: 1.65rem;
+    width: 16px;
+    height: 16px;
+  }
+
+  .edu-timeline__date {
+    grid-row: 1;
+    padding-top: 1.45rem;
+    font-size: 0.88rem;
+  }
+
+  /* Odd items — Card on LEFT, arrow points RIGHT, date on RIGHT */
+  .edu-timeline__item--left .edu-timeline__content {
+    grid-column: 1;
+    transform: translateX(-54px) scale(0.95);
+  }
+
+  .edu-timeline__item--left .edu-timeline__arrow {
+    left: auto;
+    right: -9px;
+    background: #171631;
+    border-left: none;
+    border-bottom: none;
+    border-top: 1px solid rgba(148, 163, 184, 0.22);
+    border-right: 1px solid rgba(148, 163, 184, 0.22);
+  }
+
+  [data-theme="light"] .edu-timeline__item--left .edu-timeline__arrow {
+    background: #f6f9fc;
+    border-top-color: rgba(15, 23, 42, 0.12);
+    border-right-color: rgba(15, 23, 42, 0.12);
+  }
+
+  .edu-timeline__item--left .edu-timeline__date {
+    grid-column: 3;
+    justify-self: start;
+    text-align: left;
+    transform: translateX(26px);
+  }
+
+  /* Even items — Card on RIGHT, arrow points LEFT, date on LEFT */
+  .edu-timeline__item--right .edu-timeline__content {
+    grid-column: 3;
+    transform: translateX(54px) scale(0.95);
+  }
+
+  .edu-timeline__item--right .edu-timeline__arrow {
+    left: -9px;
+    right: auto;
+  }
+
+  .edu-timeline__item--right .edu-timeline__date {
+    grid-column: 1;
+    justify-self: end;
+    text-align: right;
+    transform: translateX(-26px);
+  }
 }
 
 /* Credentials & Certificates */

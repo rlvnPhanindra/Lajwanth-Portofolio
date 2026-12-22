@@ -43,14 +43,15 @@ def test_list_and_filter_projects(client):
     res = test_client.get("/api/projects")
     assert res.status_code == 200
     data = res.get_json()
-    assert data["count"] == 5
+    assert data["count"] == 6
     titles = {p["title"] for p in data["projects"]}
     assert "EDGE-VISION" in titles
     assert "InterviewVault" in titles
+    assert "ASCII Eyes" in titles
 
     filtered = test_client.get("/api/projects?category=ai-systems")
     assert filtered.status_code == 200
-    assert filtered.get_json()["count"] == 2
+    assert filtered.get_json()["count"] == 3
 
 
 def test_contact_validation_rejects_bad_input(client):

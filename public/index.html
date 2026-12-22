@@ -34,10 +34,10 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="./css/tokens.css?v=20261205h" />
-  <link rel="stylesheet" href="./css/base.css?v=20261205h" />
-  <link rel="stylesheet" href="./css/layout.css?v=20261205h" />
-  <link rel="stylesheet" href="./css/components.css?v=20261205h" />
+  <link rel="stylesheet" href="./css/tokens.css?v=20261222f" />
+  <link rel="stylesheet" href="./css/base.css?v=20261222f" />
+  <link rel="stylesheet" href="./css/layout.css?v=20261222f" />
+  <link rel="stylesheet" href="./css/components.css?v=20261222f" />
 </head>
 <body>
   <canvas class="global-3d-canvas" id="global-3d-canvas" aria-hidden="true"></canvas>
@@ -53,7 +53,8 @@
         <span>Lajwanth Ravuri</span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary navigation">
+      <nav class="nav-links" id="primary-nav-links" aria-label="Primary navigation">
+        <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
         <a class="nav-link" href="#about">About</a>
         <a class="nav-link" href="#skills">Skills</a>
         <a class="nav-link" href="#experience">Experience</a>
@@ -249,7 +250,8 @@
               <li><strong>Software Engineering:</strong> Modular architectures, clean API contracts, automated testing, and maintainable repositories.</li>
               <li><strong>Full-Stack Development:</strong> Responsive interfaces paired with Node.js, Python Flask / FastAPI, PostgreSQL, and Firebase Firestore.</li>
               <li><strong>Artificial Intelligence &amp; ML:</strong> Structured LLM outputs, Gemini API workflows, RAG/ATS evaluation, and YOLOv8n edge inference.</li>
-              <li><strong>Backend &amp; Problem Solving:</strong> Relational modeling, cryptographic integrity pipelines, cloud foundations (AWS &amp; OCI), and DSA.</li>
+              <li><strong>Backend &amp; Problem Solving:</strong> Relational modeling, cryptographic integrity pipelines, REST APIs, and DSA.</li>
+              <li><strong>Cloud &amp; Data Engineering:</strong> AWS and OCI cloud foundations, PostgreSQL / SQL schema design, Firebase Firestore, and structured data pipelines.</li>
             </ul>
             <div class="tag-list" style="margin-top: 1.25rem;">
               <span class="tag tag--accent">Location: Andhra Pradesh, IN</span>
@@ -277,13 +279,13 @@
     <!-- 4. EXPERIENCE TIMELINE -->
     <section class="section section--alt" id="experience">
       <div class="container">
-        <div class="section__header reveal">
+        <div class="section__header section__header--centered reveal">
           <span class="section__eyebrow">03 // Experience</span>
           <h2 class="section__title">Research &amp; Industry Internships</h2>
           <p class="section__subtitle">Applied cryptography research at NIT Calicut, embedded IoT systems integration, and user-centered product design.</p>
         </div>
 
-        <div class="timeline" id="experience-list"></div>
+        <div class="edu-timeline" id="experience-list"></div>
       </div>
     </section>
 
@@ -317,12 +319,13 @@
     <!-- 6. EDUCATION -->
     <section class="section section--alt" id="education">
       <div class="container">
-        <div class="section__header reveal">
+        <div class="section__header section__header--centered reveal">
           <span class="section__eyebrow">05 // Education</span>
           <h2 class="section__title">Academic Foundation</h2>
+          <p class="section__subtitle">Academic milestones across information technology, mathematics, and core sciences.</p>
         </div>
 
-        <div class="timeline" id="education-list"></div>
+        <div class="edu-timeline" id="education-list"></div>
       </div>
     </section>
 
@@ -357,7 +360,6 @@
         <div class="section__header reveal">
           <span class="section__eyebrow">07 // Contact</span>
           <h2 class="section__title">Let’s Connect on Internships, Projects &amp; Engineering Roles</h2>
-          <p class="section__subtitle">Send a message directly via the form (backed by Flask API &amp; Cloud Firestore) or reach out on Email / LinkedIn / WhatsApp.</p>
         </div>
 
         <div class="contact-grid">
@@ -432,9 +434,22 @@
 
               <div class="form-feedback" id="contact-feedback" role="status" aria-live="polite"></div>
 
-              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
-                <button class="btn btn--primary" id="contact-submit-btn" type="submit">Send Message</button>
-                <span class="mono" style="font-size:0.76rem; color:var(--text-muted);" id="contact-transport-hint">Validated via Flask API &amp; Firestore</span>
+              <div class="contact-actions">
+                <button class="btn btn--whatsapp" id="contact-whatsapp-btn" type="button" aria-label="Send message via WhatsApp to +91 93927 50400">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.12c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.18-4.96-4.38-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.2-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/>
+                  </svg>
+                  <span>Send on WhatsApp</span>
+                </button>
+
+                <button class="btn btn--gmail" id="contact-gmail-btn" type="submit" aria-label="Send message via Gmail to lajwanthvnpravuri@gmail.com">
+                  <span class="gmail-icon-badge" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                      <path d="M2 6.5V18a2 2 0 0 0 2 2h2.5V10.6L12 14.8l5.5-4.2V20H20a2 2 0 0 0 2-2V6.5a2 2 0 0 0-3.22-1.58L12 10.1 5.22 4.92A2 2 0 0 0 2 6.5Z" fill="#EA4335"/>
+                    </svg>
+                  </span>
+                  <span>Send via Gmail</span>
+                </button>
               </div>
             </div>
           </form>
@@ -509,6 +524,6 @@
     </div>
   </div>
 
-  <script type="module" src="./js/main.js?v=20261205h"></script>
+  <script type="module" src="./js/main.js?v=20261222f"></script>
 </body>
 </html>

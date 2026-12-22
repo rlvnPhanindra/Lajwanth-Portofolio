@@ -94,22 +94,23 @@ DEFAULT_PROJECTS: list[dict[str, Any]] = [
     {
         "id": "ai-ats-resume-checker",
         "title": "AI ATS Resume Checker",
-        "tagline": "ATS Compatibility Scoring & Job-Description Keyword Diagnostics",
+        "tagline": "ATS Compatibility Scoring, Formatting Audit & XYZ Bullet Optimization",
         "category": "ai-systems",
         "featured": False,
         "visibility": "public",
         "order": 3,
         "image": "./assets/images/projects/ats-checker.svg",
         "summary": (
-            "Interactive web tool that parses uploaded PDF and DOCX resumes directly in the browser, compares them against "
-            "target job descriptions using the Google Gemini API, and delivers structured keyword gap diagnostics."
+            "Interactive web app that extracts text from uploaded PDF, DOCX, and TXT resumes directly in the browser, "
+            "compares them against target job descriptions using the Google Gemini API, and delivers a structured ATS "
+            "score, keyword gaps, formatting audit, and XYZ-formula bullet suggestions."
         ),
         "highlights": [
-            "Dual-format client parsing supporting PDF (pdfjs-dist) and Word documents (mammoth).",
-            "Analyzes job-description skill alignment, missing terms, and role-fit improvements.",
-            "Responsive UI built cleanly with TypeScript and modular service separation."
+            "Multi-format client-side extraction supporting PDF (pdfjs-dist), DOCX (mammoth), and TXT files.",
+            "Returns match score, executive summary, missing critical/preferred keywords, and formatting audit.",
+            "Built with React 19, Vite, TypeScript, Tailwind CSS, and Framer Motion with clean modular architecture."
         ],
-        "tech": ["TypeScript", "Next.js", "React", "Google Gemini API", "pdfjs-dist", "mammoth"],
+        "tech": ["TypeScript", "React 19", "Vite", "Tailwind CSS", "Google Gemini API", "pdfjs-dist", "mammoth"],
         "githubUrl": "https://github.com/rlvnPhanindra/AI_ATS_Resume_checker",
         "demoUrl": None,
     },
@@ -123,13 +124,13 @@ DEFAULT_PROJECTS: list[dict[str, Any]] = [
         "order": 4,
         "image": "./assets/images/projects/browser-agent.svg",
         "summary": (
-            "Containerized Python agent that converts natural-language instructions into multi-step Chromium browser actions "
-            "via Playwright and browser-use, paired with an interactive Gradio workspace for live monitoring."
+            "Containerized Python agent that converts natural-language instructions into multi-step Chromium browser "
+            "actions via Playwright and Gradio, supporting multiple LLM providers and persistent browser sessions."
         ),
         "highlights": [
-            "Automates multi-step navigation, DOM extraction, and form interactions from natural prompts.",
-            "Packaged with Docker for reproducible headless Chromium execution across environments.",
-            "Exposes live status updates and trace logs inside a Gradio web interface."
+            "Multi-provider LLM orchestration (OpenAI, Anthropic, Google) with optional custom browser integration.",
+            "Supports persistent browser sessions, DOM extraction, and multi-step form workflows.",
+            "Packaged with Dockerfile and docker-compose.yml alongside a live Gradio monitoring UI."
         ],
         "tech": ["Python", "Playwright", "browser-use", "Gradio", "Docker"],
         "githubUrl": "https://github.com/rlvnPhanindra/AI-Browser-Task-Agent",
@@ -155,6 +156,29 @@ DEFAULT_PROJECTS: list[dict[str, Any]] = [
         ],
         "tech": ["Next.js", "TypeScript", "Node.js", "Prisma ORM", "REST APIs"],
         "githubUrl": "https://github.com/rlvnPhanindra/E-Commerce-Website-for-Online-Shopping",
+        "demoUrl": None,
+    },
+    {
+        "id": "ascii-eyes",
+        "title": "ASCII Eyes",
+        "tagline": "Real-Time Video-to-ASCII Line-Art Reveal & Frame Renderer",
+        "category": "ai-systems",
+        "featured": False,
+        "visibility": "public",
+        "order": 6,
+        "image": "./assets/images/projects/ascii-eyes.svg",
+        "summary": (
+            "Python visual rendering tool built with OpenCV, NumPy, and pygame that auto-crops video letterboxing, "
+            "maps frame luminance to configurable ASCII character ramps, and opens with a randomized line-art draw-in "
+            "intro animation."
+        ),
+        "highlights": [
+            "Automatic bounding-box detection crops black bars around video frames via OpenCV grayscale thresholding.",
+            "Downsamples each frame into a tunable COLS × rows ASCII grid using a brightness character ramp.",
+            "Renders live in pygame with randomized intro reveal timing and blackout-frame hold protection."
+        ],
+        "tech": ["Python", "OpenCV", "NumPy", "pygame"],
+        "githubUrl": "https://github.com/rlvnPhanindra/Eyes",
         "demoUrl": None,
     },
 ]

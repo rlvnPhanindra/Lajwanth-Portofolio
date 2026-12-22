@@ -3,7 +3,7 @@
    Supports WebGL Three.js (CDN) + Built-in Zero-Dependency 3D Projection Engine
    ========================================================================== */
 
-import { openDetailModal } from './modal.js?v=20261205h';
+import { openDetailModal } from './modal.js?v=20261222f';
 
 const FULL_NAME = 'Lajwanth V N P Ravuri';
 
@@ -18,6 +18,7 @@ const GREETINGS = [
 const INTERESTS = [
   'Software Engineering',
   'Full Stack Development',
+  'Cloud & Data Engineering',
   'Artificial Intelligence',
   'Machine Learning',
   'Backend Development',
@@ -26,6 +27,7 @@ const INTERESTS = [
 
 const ROLES = [
   'Aspiring Software Developer',
+  'Cloud & Data Engineer',
   'NIT Calicut Cryptography Research Intern',
   'Full-Stack & Applied AI Engineer',
   'B.Tech IT ’27 • CGPA 8.82'

@@ -3,9 +3,9 @@
    Supports category tabs, live search, Show-All pagination, and modal preview
    ========================================================================== */
 
-import { CREDENTIALS } from '../config/portfolio-data.js';
-import { escapeHtml, openDetailModal } from './modal.js?v=20261205h';
-import { refreshTiltTargets } from './tilt-3d.js';
+import { CREDENTIALS } from '../config/portfolio-data.js?v=20261222f';
+import { escapeHtml, openDetailModal } from './modal.js?v=20261222f';
+import { refreshTiltTargets } from './tilt-3d.js?v=20261222f';
 
 const PAGE_SIZE = 9;
 let activeTab = 'highlights';

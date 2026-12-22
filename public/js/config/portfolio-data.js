@@ -56,6 +56,8 @@ export const EXPERIENCE = [
     period: 'May 2026 – July 2026',
     type: 'Featured Research Internship • Applied Cryptography & VANET Security',
     featured: true,
+    icon: 'research',
+    accent: 'teal',
     bullets: [
       'Studied, implemented, and simulated two lightweight certificateless aggregate signcryption (CLASC) protocols for Vehicular Ad Hoc Networks (VANETs) under the supervision of Dr. Anil Pinapati.',
       'Engineered modular C++20 cryptographic cores using MIRACL Core (elliptic curve group operations, SHA-256 hashing, offline/online signcryption, anonymous pseudo-IDs, and RSU batch aggregation).',
@@ -68,6 +70,8 @@ export const EXPERIENCE = [
     organization: 'Shikara Embedded Solutions Pvt. Ltd.',
     period: 'May 2025 – July 2025',
     type: 'Hardware & Embedded Integration',
+    icon: 'iot',
+    accent: 'cyan',
     bullets: [
       'Integrated 3 IoT hardware modules with sensors and microcontroller units across testing benches.',
       'Resolved 2 critical compatibility issues across communication protocols and hardware-software interfaces.',
@@ -79,6 +83,8 @@ export const EXPERIENCE = [
     organization: 'Council for Skills and Competencies (CSCI) in collaboration with APSCHE',
     period: 'May 2025 – July 2025',
     type: 'Product Design & User Research',
+    icon: 'design',
+    accent: 'indigo',
     bullets: [
       'Designed high-clarity interactive prototypes across 2 web platforms and 1 mobile application.',
       'Streamlined navigation flows using structured wireframing, decreasing key user flow click paths by ~15%.',
@@ -93,6 +99,8 @@ export const EDUCATION = [
     institution: 'Lakireddy Bali Reddy College of Engineering (Autonomous), Mylavaram',
     period: 'Aug 2023 – Aug 2027 (Expected)',
     score: 'CGPA: 8.82',
+    icon: 'college',
+    accent: 'teal',
     highlights: [
       'Focus areas: Software Engineering, Full-Stack Development, AI/ML, Operating Systems, DBMS, and Cloud.',
       'Active participant and coordinator in hackathons, communication events, and open-source developer communities.'
@@ -103,6 +111,8 @@ export const EDUCATION = [
     institution: 'Oxford Junior College, Narasaraopeta',
     period: 'Jun 2021 – May 2023',
     score: 'Score: 95.3%',
+    icon: 'junior',
+    accent: 'cyan',
     highlights: [
       'Built strong analytical foundations in Mathematics, Physics, and Chemistry.'
     ]
@@ -112,6 +122,8 @@ export const EDUCATION = [
     institution: 'Oxford Concept School, Narasaraopeta',
     period: 'Jun 2020 – Apr 2021',
     score: 'Score: 99.6%',
+    icon: 'school',
+    accent: 'indigo',
     highlights: [
       'Top academic distinction with strong mathematics and problem-solving track record.'
     ]
@@ -164,19 +176,19 @@ export const PROJECTS = [
   {
     id: 'ai-ats-resume-checker',
     title: 'AI ATS Resume Checker',
-    tagline: 'ATS Compatibility Scoring & Job-Description Keyword Diagnostics',
+    tagline: 'ATS Compatibility Scoring, Formatting Audit & XYZ Bullet Optimization',
     category: 'ai-systems',
     featured: false,
     visibility: 'public',
     image: './assets/images/projects/ats-checker.svg',
     summary:
-      'Interactive web tool that parses uploaded PDF and DOCX resumes directly in the browser, compares them against target job descriptions using the Google Gemini API, and delivers structured keyword gap diagnostics and section-level optimization guidance.',
+      'Interactive web app that extracts text from uploaded PDF, DOCX, and TXT resumes directly in the browser, compares them against target job descriptions using the Google Gemini API, and delivers a structured ATS score, keyword gaps, formatting audit, and XYZ-formula bullet suggestions.',
     highlights: [
-      'Dual-format client parsing supporting PDF (pdfjs-dist) and Word documents (mammoth).',
-      'Analyzes job-description skill alignment, missing terms, and role-fit improvements.',
-      'Responsive UI built cleanly with TypeScript and modular service separation.'
+      'Multi-format client-side extraction supporting PDF (pdfjs-dist), DOCX (mammoth), and TXT files.',
+      'Returns match score, executive summary, missing critical/preferred keywords, and formatting audit.',
+      'Built with React 19, Vite, TypeScript, Tailwind CSS, and Framer Motion with clean modular architecture.'
     ],
-    tech: ['TypeScript', 'Next.js', 'React', 'Google Gemini API', 'pdfjs-dist', 'mammoth'],
+    tech: ['TypeScript', 'React 19', 'Vite', 'Tailwind CSS', 'Google Gemini API', 'pdfjs-dist', 'mammoth'],
     githubUrl: 'https://github.com/rlvnPhanindra/AI_ATS_Resume_checker',
     demoUrl: null
   },
@@ -189,11 +201,11 @@ export const PROJECTS = [
     visibility: 'public',
     image: './assets/images/projects/browser-agent.svg',
     summary:
-      'Containerized Python agent that converts natural-language instructions into multi-step Chromium browser actions via Playwright and browser-use, paired with an interactive Gradio workspace for live monitoring.',
+      'Containerized Python agent that converts natural-language instructions into multi-step Chromium browser actions via Playwright and Gradio, supporting multiple LLM providers and persistent browser sessions.',
     highlights: [
-      'Automates multi-step navigation, DOM extraction, and form interactions from natural prompts.',
-      'Packaged with Docker for reproducible headless Chromium execution across environments.',
-      'Exposes live status updates and trace logs inside a Gradio web interface.'
+      'Multi-provider LLM orchestration (OpenAI, Anthropic, Google) with optional custom browser integration.',
+      'Supports persistent browser sessions, DOM extraction, and multi-step form workflows.',
+      'Packaged with Dockerfile and docker-compose.yml alongside a live Gradio monitoring UI.'
     ],
     tech: ['Python', 'Playwright', 'browser-use', 'Gradio', 'Docker'],
     githubUrl: 'https://github.com/rlvnPhanindra/AI-Browser-Task-Agent',
@@ -216,6 +228,25 @@ export const PROJECTS = [
     ],
     tech: ['Next.js', 'TypeScript', 'Node.js', 'Prisma ORM', 'REST APIs'],
     githubUrl: 'https://github.com/rlvnPhanindra/E-Commerce-Website-for-Online-Shopping',
+    demoUrl: null
+  },
+  {
+    id: 'ascii-eyes',
+    title: 'ASCII Eyes',
+    tagline: 'Real-Time Video-to-ASCII Line-Art Reveal & Frame Renderer',
+    category: 'ai-systems',
+    featured: false,
+    visibility: 'public',
+    image: './assets/images/projects/ascii-eyes.svg',
+    summary:
+      'Python visual rendering tool built with OpenCV, NumPy, and pygame that auto-crops video letterboxing, maps frame luminance to configurable ASCII character ramps, and opens with a randomized line-art draw-in intro animation.',
+    highlights: [
+      'Automatic bounding-box detection crops black bars around video frames via OpenCV grayscale thresholding.',
+      'Downsamples each frame into a tunable COLS × rows ASCII grid using a brightness character ramp.',
+      'Renders live in pygame with randomized intro reveal timing and blackout-frame hold protection.'
+    ],
+    tech: ['Python', 'OpenCV', 'NumPy', 'pygame'],
+    githubUrl: 'https://github.com/rlvnPhanindra/Eyes',
     demoUrl: null
   }
 ];
