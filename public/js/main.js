@@ -2,18 +2,19 @@
    Main Portfolio Entry Point (ES6 Module)
    ========================================================================== */
 
-import { SKILLS, EXPERIENCE, EDUCATION } from './config/portfolio-data.js?v=20261222g';
-import { initThemeToggle } from './ui/theme.js?v=20261222g';
-import { initNavbar } from './ui/navbar.js?v=20261222g';
-import { initHeroEffects } from './ui/hero-effects.js?v=20261222g';
-import { initProjectsUI } from './ui/projects-ui.js?v=20261222g';
-import { initCredentialsUI } from './ui/credentials-ui.js?v=20261222g';
-import { initContactForm } from './ui/contact-form.js?v=20261222g';
-import { initScrollReveal, initBackToTop, observeReveals, initEduTimelineProgress } from './ui/scroll-reveal.js?v=20261222g';
-import { escapeHtml, initModalListeners } from './ui/modal.js?v=20261222g';
-import { initCursorGlow, refreshTiltTargets } from './ui/tilt-3d.js?v=20261222g';
-import { initSoundEngine } from './ui/sound-engine.js?v=20261222g';
-import { initGlobal3DBackground } from './ui/background-3d.js?v=20261222g';
+import { SKILLS, EXPERIENCE, EDUCATION } from './config/portfolio-data.js?v=20261225';
+import { initThemeToggle } from './ui/theme.js?v=20261225';
+import { initNavbar } from './ui/navbar.js?v=20261225';
+import { initHeroEffects } from './ui/hero-effects.js?v=20261225';
+import { initProjectsUI } from './ui/projects-ui.js?v=20261225';
+import { initCredentialsUI } from './ui/credentials-ui.js?v=20261225';
+import { initContactForm } from './ui/contact-form.js?v=20261225';
+import { initScrollReveal, initBackToTop, observeReveals, initEduTimelineProgress } from './ui/scroll-reveal.js?v=20261225';
+import { escapeHtml, initModalListeners } from './ui/modal.js?v=20261225';
+import { initCursorGlow, refreshTiltTargets } from './ui/tilt-3d.js?v=20261225';
+import { initSoundEngine } from './ui/sound-engine.js?v=20261225';
+import { initGlobal3DBackground } from './ui/background-3d.js?v=20261225';
+import { initLiquidBlast } from './ui/liquid-blast.js?v=20261225';
 
 const SKILL_ICONS = {
   Languages: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
@@ -126,6 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initThemeToggle();
   initSoundEngine();
+  initLiquidBlast();
   initNavbar();
   initGlobal3DBackground();
   initHeroEffects();

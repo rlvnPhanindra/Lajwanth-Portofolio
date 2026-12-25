@@ -6,8 +6,8 @@
 import { submitContactToApi } from '../services/api-service.js';
 import { saveContactToFirestore } from '../services/firestore-service.js';
 import { isFirebaseConfigured } from '../config/firebase-config.js';
-import { PROFILE } from '../config/portfolio-data.js?v=20261222g';
-import { playClickSound } from './sound-engine.js?v=20261222g';
+import { PROFILE } from '../config/portfolio-data.js?v=20261225';
+import { playClickSound } from './sound-engine.js?v=20261225';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const WHATSAPP_NUMBER = '919392750400';

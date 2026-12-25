@@ -1,6 +1,8 @@
 /* ==========================================================================
-   Theme Switcher (Follows System Default, with Manual Override Persistence)
+   Theme Switcher (System Default + Liquid Wave View-Transition Wipe)
    ========================================================================== */
+
+import { triggerThemeLiquidWave } from './liquid-blast.js?v=20261225';
 
 const STORAGE_KEY = 'portfolio_theme_override';
 
@@ -72,6 +74,44 @@ export function initThemeToggle() {
 
   toggleBtn.addEventListener('click', () => {
     const current = document.documentElement.getAttribute('data-theme') || getSystemTheme();
-    applyTheme(current === 'dark' ? 'light' : 'dark', true);
+    const next = current === 'dark' ? 'light' : 'dark';
+
+    const rect = toggleBtn.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const endRadius = Math.hypot(
+      Math.max(cx, window.innerWidth - cx),
+      Math.max(cy, window.innerHeight - cy)
+    );
+
+    triggerThemeLiquidWave(cx, cy, next);
+
+    if (typeof document.startViewTransition === 'function') {
+      const transition = document.startViewTransition(() => {
+        applyTheme(next, true);
+      });
+
+      transition.ready
+        .then(() => {
+          document.documentElement.animate(
+            {
+              clipPath: [
+                `circle(0px at ${cx}px ${cy}px)`,
+                `circle(${Math.ceil(endRadius)}px at ${cx}px ${cy}px)`
+              ]
+            },
+            {
+              duration: 620,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              pseudoElement: '::view-transition-new(root)'
+            }
+          );
+        })
+        .catch(() => {
+          applyTheme(next, true);
+        });
+    } else {
+      applyTheme(next, true);
+    }
   });
 }

@@ -3,7 +3,7 @@
    Supports WebGL Three.js (CDN) + Built-in Zero-Dependency 3D Projection Engine
    ========================================================================== */
 
-import { openDetailModal } from './modal.js?v=20261222g';
+import { openDetailModal } from './modal.js?v=20261225';
 
 const FULL_NAME = 'Lajwanth V N P Ravuri';
 
